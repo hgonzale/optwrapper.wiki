@@ -1,0 +1,20 @@
+== Requirements ==
+OptWrapper has been tested in GNU/Linux and Darwin OS X environments. It is unknown if it will work in MS Windows.
+
+OptWrapper has the following requirements:
+* SCons
+* Python (either 2.x or 3.x)
+* Cython (version 0.21 or higher)
+* NumPy
+* At least one of the supported solvers ([http://www.sbsi-sol-optimize.com/asp/sol_product_lssol.htm LSSOL], [http://www.sbsi-sol-optimize.com/asp/sol_product_npsol.htm NPSOL 6], [http://www.sbsi-sol-optimize.com/asp/sol_product_snopt.htm SNOPT 7], and [https://projects.coin-or.org/Ipopt Ipopt 3.12])
+
+== Build and Install ==
+OptWrapper internally uses Python's [https://docs.python.org/3/library/distutils.html distutils library] for build and install itself. To build OptWrapper run:
+ % scons
+OptWrapper can either be installed ''globally'' (e.g., in <code>/usr/local</code>) by running:
+ % sudo scons install
+or ''locally'' (i.e., in the user's home folder) by running:
+ % scons --local install
+
+The list of installed files is stored in the file <code>install_manifest.txt</code>. To uninstall run:
+ % scons -c install
