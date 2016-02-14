@@ -9,7 +9,7 @@ OptWrapper has the following requirements:
 * At least one of the supported solvers ([http://www.sbsi-sol-optimize.com/asp/sol_product_lssol.htm LSSOL], [http://www.sbsi-sol-optimize.com/asp/sol_product_npsol.htm NPSOL 6], [http://www.sbsi-sol-optimize.com/asp/sol_product_snopt.htm SNOPT 7], and [https://projects.coin-or.org/Ipopt Ipopt 3.12])
 
 == Build and Install ==
-OptWrapper internally uses Python's [https://docs.python.org/3/library/distutils.html distutils library] for building and installtion. To build OptWrapper run:
+OptWrapper internally uses Python's [https://docs.python.org/3/library/distutils.html distutils library] for building and installation. To build OptWrapper run:
  % scons
 OptWrapper can either be installed ''globally'' (e.g., in <code>/usr/local</code>) by running:
  % sudo scons install
