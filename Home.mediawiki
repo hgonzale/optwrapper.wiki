@@ -6,7 +6,7 @@ This is a python wrapper for numerical optimization libraries. It contains two g
 == Documentation ==
 * [[Installation]]
 * Tutorials:
-** [[Linear Programming and Quadratic Programming Problems]]
+** [[Linear and Quadratic Programming Problems]]
 ** [[Nonlinear Programming Problems]]
 ** [[Optimal Control Problems]]
 ** [[Switched Optimal Control Problems]]
