@@ -23,3 +23,5 @@ Using the same notation as above, a quadratic program is defined as follows:
  prob.consLinear( C, lb=lc, ub=uc )
 A linear program is defined using the same code, except that the call to <code>objFctn</code> becomes:
  prob.objFctn( lin=f )
+
+<references/>
