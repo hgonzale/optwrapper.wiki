@@ -1,4 +1,6 @@
-Nonlinear programming problems are defined using the following notation<ref>we have to use ASCII art since GitHub does not support any 21st-century form of math rendering</ref>:
+== Mathematical Formulation ==
+Nonlinear programming problems are defined using the following notation<ref>we have to use ASCII art since GitHub does not 
+support any 21st-century form of math rendering</ref>:
  min f(x) + M' x
   x
  s.t. lx <=      x      <= ux
@@ -30,7 +32,7 @@ Using the same notation as above, a nonlinear program is defined as follows:
 where <code>df/dx</code> and <code>dc/dx</code> are the derivative functions of <code>f</code> and <code>c</code>, respectively.
 
 In particular:
-* <code>nlp.Problem</code> creates a new problem. <code>N</code>
+* <code>nlp.Problem</code> creates a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> and <code>Ncons</code> are optional, their default value is 0.
 
 
 
