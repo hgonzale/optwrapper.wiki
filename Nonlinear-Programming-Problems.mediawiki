@@ -19,21 +19,24 @@ where:
 Linear and nonlinear equality constraints are defined by setting the entries in <code>ll</code> and <code>ul</code>, or <code>ln</code> and <code>un</code>, equal.
 
 == Problem Definition ==
+
+
 Using the same notation as above, a nonlinear program is defined as follows:
  from optwrapper import nlp
  prob = nlp.Problem( N=n, Nconslin=m, Ncons=p )
  prob.initPoint( np.zeros( (n,) ) )
  prob.objFctn( f, A=M )
- prob.objGrad( df/dx )
+ prob.objGrad( gradf )
  prob.consBox( lb=lx, ub=ux )
  prob.consLinear( Ml, lb=ll, ub=ul )
  prob.consFctn( c, lb=lc, ub=uc, A=Mc )
- prob.consGrad( dc/dx )
-where <code>df/dx</code> and <code>dc/dx</code> are the derivative functions of <code>f</code> and <code>c</code>, respectively.
+ prob.consGrad( gradc )
+where <code>gradf</code> and <code>gradc</code> are the derivative functions of <code>f</code> and <code>c</code>, respectively.
 
 In particular:
 * <code>nlp.Problem</code> creates a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> and <code>Ncons</code> are optional, their default value is 0.
-
+* <code>initPoint</code> defines the initial condition that the numerical solver will use. If omitted then the initial condition is a vector of zeros.
+* <code>objFctn</code> defines the objective function. The function <code>f</code> must be defined even if it 
 
 
 Also, the consistency of the derivatives with respect to the original functions can be checked with the following function:
