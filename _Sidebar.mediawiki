@@ -1,7 +1,12 @@
 * [[Home|Overview]]
 * [[Installation]]
-* Tutorials:
+* Optimization Problems:
 ** [[Linear and Quadratic Programming Problems]]
 ** [[Nonlinear Programming Problems]]
 ** [[Optimal Control Problems]]
 ** [[Switched Optimal Control Problems]]
+* [[Numerical Solvers]]:
+** [[LSSOL]]
+** [[NPSOL]]
+** [[SNOPT]]
+** [[Ipopt]]
