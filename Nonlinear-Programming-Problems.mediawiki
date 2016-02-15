@@ -101,6 +101,10 @@ The only changes when compared to the [[Nonlinear-Programming-Problems#problem-d
 * <code>objGrad</code> receives an extra argument <code>pattern</code>, consisting of a boolean array with shape <code>(n,)</code> where each <code>False</code> entry corresponds to an identically zero element in the derivative of <code>f(x)</code>.
 * <code>consGrad</code> receives an extra argument <code>pattern</code>, consisting of a boolean array with shape <code>(p,n)</code> where each <code>False</code> entry corresponds to an identically zero element in the derivative of <code>c(x)</code>.
 
+=== Numerical Pattern Check ===
+Similarly to the function checking the consistency of derivatives, sparse problems also have the following function to check the consistency of the sparsity patterns:
+ prob.checkPattern( Ntries, debug )
+where <code>Ntries</code> (default: 100) and <code>debug</code> (default: <code>False</code>) are analogous to the arguments in [[Nonlinear-Programming-Problems#numerical-gradient-check|gradient check function]].
 
 ----
 <references/>
