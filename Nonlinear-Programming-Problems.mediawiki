@@ -96,7 +96,7 @@ For this reason we provide a second type of nonlinear programming problem, which
  prob.consFctn( consf, lb=lc, ub=uc, A=Mc )
  prob.consGrad( consg, pattern=consgsparsity )
 
-The only changes when compared to the [[#Problem Definition|original definition]] are:
+The only changes when compared to the [[Nonlinear-Programming-Problems#problem-definition|original definition]] are:
 * <code>nlp.SparseProblem</code> creates a new sparse problem.
 * <code>objGrad</code> receives an extra argument <code>pattern</code>, consisting of a boolean array with shape <code>(n,)</code> where each <code>False</code> entry corresponds to an identically zero element in the derivative of <code>f(x)</code>.
 * <code>consGrad</code> receives an extra argument <code>pattern</code>, consisting of a boolean array with shape <code>(p,n)</code> where each <code>False</code> entry corresponds to an identically zero element in the derivative of <code>c(x)</code>.
