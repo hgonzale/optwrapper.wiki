@@ -22,8 +22,8 @@ Using the same notation as above, a quadratic program is defined as follows:
  from optwrapper import qp
  prob = qp.Problem( N=n, Nconslin=m )
  prob.initPoint( np.zeros( (n,) ) )
- prob.consBox( lb=lx, ub=ux )
  prob.objFctn( quad=Q, lin=f )
+ prob.consBox( lb=lx, ub=ux )
  prob.consLinear( C, lb=lc, ub=uc )
 A linear program is defined using the same code, except that the call to <code>objFctn</code> becomes:
  prob.objFctn( lin=f )
@@ -31,8 +31,8 @@ A linear program is defined using the same code, except that the call to <code>o
 In particular:
 * <code>qp.Problem</code> creates a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> is optional, its default value is 0.
 * <code>initPoint</code> defines the initial condition that the numerical solver will use. If omitted then the initial condition is a vector of zeros.
-* <code>consBox</code> defines lower and upper box constraints, <code>lb</code> and <code>ub</code> respectively, for the optimization variable.
 * <code>objFctn</code> defines the quadratic term <code>quad</code> and linear term <code>lin</code> of the cost function. Both arguments are optional, and determine whether the problem is a quadratic, linear, or feasibility program, as described above.
+* <code>consBox</code> defines lower and upper box constraints, <code>lb</code> and <code>ub</code> respectively, for the optimization variable.
 * <code>consLinear</code> defines the linear constraint matrix <code>C</code> and the constraint limits <code>lb</code> and <code>ub</code>. This function should not be called if <code>Nconslin</code> is zero.
 
 
