@@ -8,44 +8,98 @@ support any 21st-century form of math rendering</ref>:
       ln <= c(x) + Mc x <= un
 where:
 * <code>M'</code> is the transpose of <code>M</code>;
-* <code>f</code> is a twice differentiable function receiving n-dimensional real vectors and returning a real scalar;
+* <code>f(x)</code> is a twice differentiable function receiving n-dimensional real vectors and returning a real scalar;
 * <code>M</code>, <code>lx</code>, and <code>ux</code> are n-dimensional real vectors;
 * <code>Ml</code> is a m-by-n real matrix;
 * <code>ll</code> and <code>ul</code> are m-dimensional real vectors;
-* <code>c</code> is a twice differentiable function receiving n-dimensional real vectors and returning p-dimensional vectors;
+* <code>c(x)</code> is a twice differentiable function receiving n-dimensional real vectors and returning p-dimensional vectors;
 * <code>Mc</code> is a p-by-n real matrix; and,
 * <code>ln</code> and <code>un</code> are p-dimensional real vectors.
 
 Linear and nonlinear equality constraints are defined by setting the entries in <code>ll</code> and <code>ul</code>, or <code>ln</code> and <code>un</code>, equal.
 
 == Problem Definition ==
+=== External Nonlinear Functions ===
+To define a nonlinear programming problem the user must implement the functions <code>f(x)</code>, <code>c(x)</code>, and their derivatives.
+To improve the efficiency of each function call, OptWrapper pre-allocates the memory where these functions must store their results.
+Hence, the user must implement the following functions where both <code>out</code> and <code>x</code> are NumPy-like arrays, and <code>x</code> is always an array with shape <code>(n,)</code>:
+* <code>objf( out, x )</code>: this function computes <code>f(x)</code> and stores the result in <code>out</code>, which has shape <code>(1,)</code>.
+:For example, if <code>f(x) = x' x + 5</code> then the implementation should be:
+ function objf( out, x ):
+     out[0] = x.dot(x) + 5
+:Note that the line above is not equal to <code>out = x.dot(x) + 5</code>, the latter redefines the object <code>out</code>, instead of modifying the content of the original argument passed to the function as desired.
 
+* <code>objg( out, x )</code>: this function computes the derivative of <code>f(x)</code> with respect to <code>x</code> and stores the result in <code>out</code>, which has shape <code>(n,)</code>.
+:Following the same example as above, the implementation should be:
+ function objg( out, x ):
+     out[:] = 2 * x
 
-Using the same notation as above, a nonlinear program is defined as follows:
+* <code>consf( out, x )</code>: this function computes <code>c(x)</code> and stores the result in <code>out</code>, which has shape <code>(p,)</code>.
+
+* <code>consg( out, x )</code>: this function computes the derivative of <code>c(x)</code> with respect to <code>x</code> and stores the result in <code>out</code>, which has shape <code>(p,n)</code>.
+
+The current version of OptWrapper does not support the explicit definition of second derivatives, instead relying in the solver's quasi-Newton algorithms to estimate them.
+
+=== Object Definition ===
+Using the notation from the previous section and the four functions above, a nonlinear program is defined as follows:
  from optwrapper import nlp
  prob = nlp.Problem( N=n, Nconslin=m, Ncons=p )
  prob.initPoint( np.zeros( (n,) ) )
- prob.objFctn( f, A=M )
- prob.objGrad( gradf )
+ prob.objFctn( objf, A=M )
+ prob.objGrad( objg )
  prob.consBox( lb=lx, ub=ux )
  prob.consLinear( Ml, lb=ll, ub=ul )
- prob.consFctn( c, lb=lc, ub=uc, A=Mc )
- prob.consGrad( gradc )
-where <code>gradf</code> and <code>gradc</code> are the derivative functions of <code>f</code> and <code>c</code>, respectively.
+ prob.consFctn( consf, lb=lc, ub=uc, A=Mc )
+ prob.consGrad( consg )
 
 In particular:
 * <code>nlp.Problem</code> creates a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> and <code>Ncons</code> are optional, their default value is 0.
 * <code>initPoint</code> defines the initial condition that the numerical solver will use. If omitted then the initial condition is a vector of zeros.
-* <code>objFctn</code> defines the objective function. The function <code>f</code> must be defined even if it 
+* <code>objFctn</code> defines the objective function <code>objf</code>. <code>A</code> is optional.
+* <code>objGrad</code> defines the objective gradient <code>objg</code>.
+* <code>consBox</code> defines lower and upper box constraints, <code>lb</code> and <code>ub</code> respectively, for the optimization variable.
+* <code>consLinear</code> defines the linear constraint matrix <code>Ml</code> and the constraint limits <code>lb</code> and <code>ub</code>. This function should not be called if <code>Nconslin</code> is zero.
+* <code>consFctn</code> defines the nonlinear constraint function <code>consf</code>, its linear term <code>A</code>, and the constraint limits <code>lb</code> and <code>ub</code>. This function should not be called if <code>Ncons</code> is zero.
+* <code>consGrad</code> defines the nonlinear constraint gradient <code>consg</code>.
 
+Note that the four external functions <code>objf</code> and <code>objg</code> must be defined even if they are not necessary.
+For example, if the objective function only has a linear term linear then <code>objf</code> and <code>objg</code> should be:
+ function objf( out, x ):
+     pass
+ function objg( out, x ):
+     pass
 
-Also, the consistency of the derivatives with respect to the original functions can be checked with the following function:
+=== Numerical Gradient Check ===
+The most common error when implementing a nonlinear programming problem occurs when the implementation of functions and gradients are not consistent.
+
+The consistency of the derivatives with respect to the original functions can be numerically checked using central finite differences with the following function:
  prob.checkGrad( Ntries, h, etol, point, debug )
-
+which returns a boolean, where:
+* <code>Ntries</code> is the number of different points the function tries during the test. The default value is 10. Each point is drawn uniformly between <code>lx</code> and <code>ux</code> (or -1 and 1 when the limits are infinite).
+* <code>h</code> is the step size of the finite difference. The default value is 1e-5.
+* <code>etol</code> is the error tolerance to declare that a gradient is incorrect. The default value is 1e-4.
+* <code>point</code> is an arbitrary point to be used, instead of a random sample. When this argument is provided then <code>Ntries</code> is automatically set to 1.
+* <code>debug</code> is a boolean used to print information regarding the indices and maximum value of the gradient error when the check fails. The default value is <code>False</code>.
 
 == Sparse Problem Definition ==
+Some solvers, such as SNOPT and Ipopt, internally use sparse matrix representations of the derivative matrices.
+But these representations are only efficient if the sparsity of the derivatives is explicitly defined.
 
+For this reason we provide a second type of nonlinear programming problem, which is defined as follows:
+ from optwrapper import nlp
+ prob = nlp.SparseProblem( N=n, Nconslin=m, Ncons=p )
+ prob.initPoint( np.zeros( (n,) ) )
+ prob.objFctn( objf, A=M )
+ prob.objGrad( objg, pattern=objgsparsity )
+ prob.consBox( lb=lx, ub=ux )
+ prob.consLinear( Ml, lb=ll, ub=ul )
+ prob.consFctn( consf, lb=lc, ub=uc, A=Mc )
+ prob.consGrad( consg, pattern=consgsparsity )
 
+The only changes when compared to the [[#Problem Definition|original definition]] are:
+* <code>nlp.SparseProblem</code> creates a new sparse problem.
+* <code>objGrad</code> receives an extra argument <code>pattern</code>, consisting of a boolean array with shape <code>(n,)</code> where each <code>False</code> entry corresponds to an identically zero element in the derivative of <code>f(x)</code>.
+* <code>consGrad</code> receives an extra argument <code>pattern</code>, consisting of a boolean array with shape <code>(p,n)</code> where each <code>False</code> entry corresponds to an identically zero element in the derivative of <code>c(x)</code>.
 
 
 ----
