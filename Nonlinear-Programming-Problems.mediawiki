@@ -1,0 +1,47 @@
+Nonlinear programming problems are defined using the following notation<ref>we have to use ASCII art since GitHub does not support any 21st-century form of math rendering</ref>:
+ min f(x) + M' x
+  x
+ s.t. lx <=      x      <= ux
+      ll <=    Ml x     <= ul
+      ln <= c(x) + Mc x <= un
+where:
+* <code>M'</code> is the transpose of <code>M</code>;
+* <code>f</code> is a twice differentiable function receiving n-dimensional real vectors and returning a real scalar;
+* <code>M</code>, <code>lx</code>, and <code>ux</code> are n-dimensional real vectors;
+* <code>Ml</code> is a m-by-n real matrix;
+* <code>ll</code> and <code>ul</code> are m-dimensional real vectors;
+* <code>c</code> is a twice differentiable function receiving n-dimensional real vectors and returning p-dimensional vectors;
+* <code>Mc</code> is a p-by-n real matrix; and,
+* <code>ln</code> and <code>un</code> are p-dimensional real vectors.
+
+Linear and nonlinear equality constraints are defined by setting the entries in <code>ll</code> and <code>ul</code>, or <code>ln</code> and <code>un</code>, equal.
+
+== Problem Definition ==
+Using the same notation as above, a nonlinear program is defined as follows:
+ from optwrapper import nlp
+ prob = nlp.Problem( N=n, Nconslin=m, Ncons=p )
+ prob.initPoint( np.zeros( (n,) ) )
+ prob.objFctn( f, A=M )
+ prob.objGrad( df/dx )
+ prob.consBox( lb=lx, ub=ux )
+ prob.consLinear( Ml, lb=ll, ub=ul )
+ prob.consFctn( c, lb=lc, ub=uc, A=Mc )
+ prob.consGrad( dc/dx )
+where <code>df/dx</code> and <code>dc/dx</code> are the derivative functions of <code>f</code> and <code>c</code>, respectively.
+
+In particular:
+* <code>nlp.Problem</code> creates a new problem. <code>N</code>
+
+
+
+Also, the consistency of the derivatives with respect to the original functions can be checked with the following function:
+ prob.checkGrad( Ntries, h, etol, point, debug )
+
+
+== Sparse Problem Definition ==
+
+
+
+
+----
+<references/>
