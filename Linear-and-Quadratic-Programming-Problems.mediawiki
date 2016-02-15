@@ -11,12 +11,16 @@ where:
 * <tt>C</tt> is an m-by-n matrix; and,
 * <tt>lc</tt>, and <tt>uc</tt> are m-dimensional vectors.
 
-A problem is a linear program whenever the matrix <tt>Q</tt> is equal to zero, otherwise it is a quadratic program.
+If <code>Q</code> is defined  then the problem is a ''quadratic'' program.
+If <code>Q</code> is not defined then the problem is a ''linear'' program.
+Also, if neither <code>Q</code> nor <code>f</code> are defined then the problem is a ''feasibility'' program (i.e., returns a feasible point).
+
+Linear equality constraints are defined by setting the entries in <code>lc</code> and <code>uc</code> equal.
 
 == Problem Definition ==
 Using the same notation as above, a quadratic program is defined as follows:
- import optwrapper as ow
- prob = ow.qp.Problem( N=n, Nconslin=m )
+ from optwrapper import qp
+ prob = qp.Problem( N=n, Nconslin=m )
  prob.initPoint( np.zeros( (n,) ) )
  prob.consBox( lb=lx, ub=ux )
  prob.objFctn( quad=Q, lin=f )
@@ -28,8 +32,9 @@ In particular:
 * <code>qp.Problem</code> creates a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> is optional, its default value is 0.
 * <code>initPoint</code> defines the initial condition that the numerical solver will use. If omitted then the initial condition is a vector of zeros.
 * <code>consBox</code> defines lower and upper box constraints for the optimization variable.
-* <code>objFctn</code>
-* <code>consLinear</code>
+* <code>objFctn</code> defines the quadratic term <code>quad</code> and linear term <code>lin</code> of the cost function. Both arguments are optional, and determine whether the problem is a quadratic, linear, or feasibility program, as described above.
+* <code>consLinear</code> defines the linear constraint matrix <code>C</code> and the constraint limits <code>lc</code> and <code>uc</code>. This function should not be called if <code>Nconslin</code> is zero.
 
 
+----
 <references/>
