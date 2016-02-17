@@ -1,10 +1,10 @@
 * [[Home|Overview]]
 * [[Installation]]
 * Optimization Problems:
-** [[Linear and Quadratic Programming Problems]]
-** [[Nonlinear Programming Problems]]
-** [[Optimal Control Problems]]
-** [[Switched Optimal Control Problems]]
+** [[Linear and Quadratic Programming]]
+** [[Nonlinear Programming]]
+** [[Optimal Control]]
+** [[Switched Optimal Control]]
 * [[Numerical Solvers]]:
 ** [[LSSOL]]
 ** [[NPSOL]]
