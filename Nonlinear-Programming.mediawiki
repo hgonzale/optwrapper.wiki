@@ -3,9 +3,9 @@ Nonlinear programming problems are defined using the following notation<ref>we h
 support any 21st-century form of math rendering</ref>:
  min f(x) + M' x
   x
- s.t. lx <=      x      <= ux
-      ll <=    Ml x     <= ul
-      ln <= c(x) + Mc x <= un
+ s.t. lx ≤      x      ≤ ux
+      ll ≤    Ml x     ≤ ul
+      ln ≤ c(x) + Mc x ≤ un
 where:
 * <code>M'</code> is the transpose of <code>M</code>;
 * <code>f(x)</code> is a twice differentiable function receiving n-dimensional real vectors and returning a real scalar;
