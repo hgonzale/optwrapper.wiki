@@ -2,8 +2,8 @@
 Linear and Quadratic programming problems are defined using the following formulation<ref>we have to use ASCII art since GitHub does not support any 21st-century form of math rendering</ref>:
  min x' Q x + f' x
   x
- s.t. lx <=  x  <= ux
-      lc <= C x <= uc
+ s.t. lx ≤  x  ≤ ux
+      lc ≤ C x ≤ uc
 where:
 * <tt>a'</tt> denotes the transpose of <tt>a</tt>;
 * <tt>Q</tt> is an n-by-n symmetric matrix;
