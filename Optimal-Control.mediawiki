@@ -2,7 +2,7 @@
 Optimal control problems are defined using the following notation<ref>we have to use ASCII art since GitHub does not 
 support any 21st-century form of math rendering</ref>:
       Tf
- min  ∫ L(x(t),u(t)) dt + phi(x(Tf))
+ min  ∫ L(x(t),u(t)) dt + φ(x(Tf))
  x,u  T0
  s.t. dx(t)/dt = f(x(t),u(t)), ∀ t ∈ [T0,Tf],
       x(T0) = x0,
@@ -10,3 +10,18 @@ support any 21st-century form of math rendering</ref>:
       lu ≤ u(t) ≤ uu,  ∀ t ∈ [T0,Tf],
       h(x(t)) ≤ 0,  ∀ t ∈ [T0,Tf],
 where:
+* <code>T0</code> and <code>Tf</code> are the initial and final times, respectively. <code>T0</code> must be strictly smaller than <code>Tf</code>.
+* <code>L</code> is a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning a real scalar;
+* <code>φ</code> is a twice-differentiable function receiving an n-dimensional vector and returning a real scalar
+* <code>f</code> is a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning an n-dimensional vector;
+* <code>x0</code> is an n-dimensional vector;
+* <code>lx</code> and <code>ux</code> are n-dimensional real vectors;
+* <code>lu</code> and <code>uu</code> are m-dimensional real vectors; and,
+* <code>h</code> is a twice-differentiable function receiving an n-dimensional vector and returning a p-dimensional vector.
+
+== Problem Definition ==
+
+
+
+----
+<references/>
