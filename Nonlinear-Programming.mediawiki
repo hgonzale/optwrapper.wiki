@@ -108,10 +108,10 @@ where <code>Ntries</code> (default: 100) and <code>debug</code> (default: <code>
 
 == Examples ==
 The following files in the repository contain nonlinear programming examples:
-* <code>examples/nlp_ex1.py</code>
-* <code>examples/nlp_ex2.py</code>
-* <code>examples/nlp_sparse_ex1.py</code>
-* <code>examples/nlp_sparse_ex2.py</code>
+* [//github.com/hgonzale/optwrapper/blob/master/examples/nlp_ex1.py <code>nlp_ex1.py</code>]
+* [//github.com/hgonzale/optwrapper/blob/master/examples/nlp_ex2.py <code>nlp_ex2.py</code>]
+* [//github.com/hgonzale/optwrapper/blob/master/examples/nlp_sparse_ex1.py <code>nlp_sparse_ex1.py</code>]
+* [//github.com/hgonzale/optwrapper/blob/master/examples/nlp_sparse_ex2.py <code>nlp_sparse_ex2.py</code>]
 
 ----
 <references/>
