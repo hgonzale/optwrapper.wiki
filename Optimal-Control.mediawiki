@@ -20,7 +20,8 @@ where:
 * <code>h</code> is a twice-differentiable function receiving an n-dimensional vector and returning a p-dimensional vector.
 
 == Problem Definition ==
-
+=== External Nonlinear Functions ===
+To define a nonlinear programming problem the user must implement the functions <code>L(x,u)</code>, <code>φ</code>, <code>f(x,u)</code>, and <code>h(x)</code>, as well as their derivatives:
 
 
 ----
