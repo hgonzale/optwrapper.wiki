@@ -35,6 +35,11 @@ In particular:
 * <code>consBox</code> defines lower and upper box constraints, <code>lb</code> and <code>ub</code> respectively, for the optimization variable.
 * <code>consLinear</code> defines the linear constraint matrix <code>C</code> and the constraint limits <code>lb</code> and <code>ub</code>. This function should not be called if <code>Nconslin</code> is zero.
 
+== Examples ==
+
+The following files in the repository contain linear and quadratic programming examples:
+* [//github.com/hgonzale/optwrapper/blob/master/examples/lp_ex1.py <code>lp_ex1.py</code>]
+* [//github.com/hgonzale/optwrapper/blob/master/examples/qp_ex1.py <code>qp_ex1.py</code>]
 
 ----
 <references/>
