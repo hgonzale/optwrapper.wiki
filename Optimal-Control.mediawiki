@@ -21,7 +21,40 @@ where:
 
 == Problem Definition ==
 === External Nonlinear Functions ===
-To define a nonlinear programming problem the user must implement the functions <code>L(x,u)</code>, <code>φ</code>, <code>f(x,u)</code>, and <code>h(x)</code>, as well as their derivatives:
+To define a nonlinear programming problem the user must implement the functions <code>L(x,u)</code>, <code>φ(x)</code>, <code>f(x,u)</code>, and <code>h(x)</code>, as well as their derivatives using the following interfaces:
+* <code>icost( x, u, grad=True )</code>: this function computes <code>L(x,u)</code> and returns the list <code>( L, dLdx, dLdu )</code>, where:
+** <code>L</code> is a shape <code>(1,)</code> array containing the evaluation of <code>L(x,u)</code>;
+** <code>dLdx</code> is a shape <code>(n,)</code> array containing the evaluation of the derivative of <code>L(x,u)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>;
+** <code>dLdx</code> is a shape <code>(m,)</code> array containing the evaluation of the derivative of <code>L(x,u)</code> w.r.t. <code>u</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+* <code>fcost( x, grad=True )</code>: this function computes <code>φ(x)</code> and returns the list <code>( phi, dphidx )</code>, where:
+** <code>phi</code> is a shape <code>(1,)</code> array containing the evaluation of <code>φ(x)</code>;
+** <code>dphidx</code> is a shape <code>(n,)</code> array containing the evaluation of the derivative of <code>phi(x)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+* <code>vfield( x, u, grad=True )</code>: this function computes <code>f(x,u)</code> and returns the list <code>( f, dfdx, dfdu )</code>, where:
+** <code>f</code> is a shape <code>(n,)</code> array containing the evaluation of <code>f(x,u)</code>;
+** <code>dfdx</code> is a shape <code>(n,n)</code> array containing the evaluation of the derivative of <code>f(x,u)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>;
+** <code>dfdx</code> is a shape <code>(m,n)</code> array containing the evaluation of the derivative of <code>f(x,u)</code> w.r.t. <code>u</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+* <code>ineqcons( x, grad=True )</code>: this function computes <code>h(x)</code> and returns the list <code>( h, dhdx )</code>, where:
+** <code>h</code> is a shape <code>(p,)</code> array containing the evaluation of <code>h(x)</code>;
+** <code>dhdx</code> is a shape <code>(p,n)</code> array containing the evaluation of the derivative of <code>h(x)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+=== Object Definition ===
+Using the notation from the previous section and the functions above, an optimal control problem is defined as follows:
+ from optwrapper import ocp
+ prob = ocp.Problem( Nstates=n, Ninputs=m, Ncons=p )
+ prob.initCond( x0 )
+ prob.timeHorizon( T0, Tf )
+ prob.costInstant( icost )
+ prob.costFinal( fcost )
+ prob.vectorField( vfield )
+ prob.consNonlinear( ineqcons )
+ prob.consBoxState( lx, ux )
+ prob.consBoxInput( lu, uu )
+
+
+
 
 
 ----
