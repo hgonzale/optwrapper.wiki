@@ -24,13 +24,13 @@ To define a nonlinear programming problem the user must implement the functions 
 To improve the efficiency of each function call, OptWrapper pre-allocates the memory where these functions must store their results.
 Hence, the user must implement the following functions where both <code>out</code> and <code>x</code> are NumPy-like arrays, and <code>x</code> is always an array with shape <code>(n,)</code>:
 * <code>objf( out, x )</code>: this function computes <code>f(x)</code> and stores the result in <code>out</code>, which has shape <code>(1,)</code>.
-:For example, if <code>f(x) = x' x + 5</code> then the implementation should be:
+::For example, if <code>f(x) = x' x + 5</code> then the implementation should be:
  function objf( out, x ):
      out[0] = x.dot(x) + 5
-:Note that the line above is not equal to <code>out = x.dot(x) + 5</code>, the latter redefines the object <code>out</code>, instead of modifying the content of the original argument passed to the function as desired.
+::Note that the line above is not equal to <code>out = x.dot(x) + 5</code>, the latter redefines the object <code>out</code>, instead of modifying the content of the original argument passed to the function as desired.
 
 * <code>objg( out, x )</code>: this function computes the derivative of <code>f(x)</code> with respect to <code>x</code> and stores the result in <code>out</code>, which has shape <code>(n,)</code>.
-:Following the same example as above, the implementation should be:
+::Following the same example as above, the implementation should be:
  function objg( out, x ):
      out[:] = 2 * x
 
@@ -105,6 +105,13 @@ The only changes when compared to the [[Nonlinear-Programming#problem-definition
 Similarly to the function checking the consistency of derivatives, sparse problems also have the following function to check the consistency of the sparsity patterns:
  prob.checkPattern( Ntries, debug )
 where <code>Ntries</code> (default: 100) and <code>debug</code> (default: <code>False</code>) are analogous to the arguments in [[Nonlinear-Programming#numerical-gradient-check|gradient check function]].
+
+== Examples ==
+The following files in the repository contain nonlinear programming examples:
+* <code>examples/nlp_ex1.py</code>
+* <code>examples/nlp_ex2.py</code>
+* <code>examples/nlp_sparse_ex1.py</code>
+* <code>examples/nlp_sparse_ex2.py</code>
 
 ----
 <references/>
