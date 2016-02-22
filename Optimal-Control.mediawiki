@@ -90,8 +90,8 @@ returns a list <code>( nlpprob, solnDecode )</code>, where:
 
 == Examples ==
 The following files in the repository contain optimal control problem examples:
-* <code>examples/ocp_ex1.py</code>
-* <code>examples/ocp_sparse_ex1.py</code>
+* [//github.com/hgonzale/optwrapper/blob/master/examples/ocp_ex1.py <code>ocp_ex1.py</code>]
+* [//github.com/hgonzale/optwrapper/blob/master/examples/ocp_ex1.py <code>ocp_sparse_ex1.py</code>]
 
 ----
 <references/>
