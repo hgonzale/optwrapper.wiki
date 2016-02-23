@@ -7,14 +7,57 @@ Switched optimal control problems are defined using a relaxed-control formulatio
  s.t. dx(t)/dt =  Σ di(t) fi(x(t),u(t)),  ∀ t ∈ [T0,Tf],
                  i=1
       x(T0) = x0,
+      h(x(t)) ≤ 0,  ∀ t ∈ [T0,Tf],
       lx ≤  x(t) ≤ ux,  ∀ t ∈ [T0,Tf],
       lu ≤  u(t) ≤ uu,  ∀ t ∈ [T0,Tf],
-      h(x(t)) ≤ 0,  ∀ t ∈ [T0,Tf],
        0 ≤ di(t) ≤ 1,  ∀ t ∈ [T0,Tf],
        M
        Σ di(t) = 1,  ∀ t ∈ [T0,Tf],
       i=1
 where:
+* <code>M</code> is the ''number of discrete modes'', a positive integer;
+* <code>T0</code> and <code>Tf</code> are the ''initial'' and ''final times'', respectively. <code>T0</code> must be strictly smaller than <code>Tf</code>;
+* For each <code>i ∈ {1,...,M}</code>, <code>Li</code> is the ''instantaneous cost of mode <code>i</code>'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning a real scalar;
+* <code>φ</code> is the ''final cost'', a twice-differentiable function receiving an n-dimensional vector and returning a real scalar
+* For each <code>i ∈ {1,...,M}</code>, <code>fi</code> is the ''vector field of mode <code>i</code>'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning an n-dimensional vector;
+* <code>x0</code> is an n-dimensional vector;
+* <code>lx</code> and <code>ux</code> are the ''state box constraints'', both n-dimensional real vectors;
+* <code>lu</code> and <code>uu</code> are the ''input box constraints'', both m-dimensional real vectors; and,
+* <code>h</code> is the ''nonlinear constraint'', a twice-differentiable function receiving an n-dimensional vector and returning a p-dimensional vector.
+
+== Problem Definition ==
+=== External Nonlinear Functions ===
+To define a switched optimal control problem the user must implement the functions <code>Li(x,u)</code>, <code>φ(x)</code>, <code>fi(x,u)</code>, and <code>h(x)</code>, for each <code>i ∈ {1,...,M}</code>, as well as their derivatives using the following interfaces:
+* <code>icost_i( x, u, grad=True )</code>: this function computes <code>Li(x,u)</code> and returns the list <code>( Li, dLidx, dLidu )</code>, where:
+** <code>Li</code> is a shape <code>(1,)</code> array containing the evaluation of <code>Li(x,u)</code>;
+** <code>dLidx</code> is a shape <code>(n,)</code> array containing the evaluation of the derivative of <code>Li(x,u)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>;
+** <code>dLidx</code> is a shape <code>(m,)</code> array containing the evaluation of the derivative of <code>Li(x,u)</code> w.r.t. <code>u</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+* <code>fcost( x, grad=True )</code>: this function computes <code>φ(x)</code> and returns the list <code>( phi, dphidx )</code>, where:
+** <code>phi</code> is a shape <code>(1,)</code> array containing the evaluation of <code>φ(x)</code>;
+** <code>dphidx</code> is a shape <code>(n,)</code> array containing the evaluation of the derivative of <code>phi(x)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+* <code>vfield_i( x, u, grad=True )</code>: this function computes <code>fi(x,u)</code> and returns the list <code>( fi, dfidx, dfidu )</code>, where:
+** <code>fi</code> is a shape <code>(n,)</code> array containing the evaluation of <code>f(x,u)</code>;
+** <code>dfidx</code> is a shape <code>(n,n)</code> array containing the evaluation of the derivative of <code>fi(x,u)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>;
+** <code>dfidx</code> is a shape <code>(m,n)</code> array containing the evaluation of the derivative of <code>fi(x,u)</code> w.r.t. <code>u</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+* <code>ineqcons( x, grad=True )</code>: this function computes <code>h(x)</code> and returns the list <code>( h, dhdx )</code>, where:
+** <code>h</code> is a shape <code>(p,)</code> array containing the evaluation of <code>h(x)</code>;
+** <code>dhdx</code> is a shape <code>(p,n)</code> array containing the evaluation of the derivative of <code>h(x)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
+
+=== Object Definition ===
+Using the notation from the previous section and the functions above, an optimal control problem is defined as follows:
+ from optwrapper import ocp
+ prob = ocp.Problem( Nstates=n, Ninputs=m, Ncons=p )
+ prob.initCond( x0 )
+ prob.timeHorizon( T0, Tf )
+ prob.costInstant( icost, dxpattern=icostxpat, dupattern=icostupat )
+ prob.costFinal( fcost, dxpattern=fcostxpat )
+ prob.vectorField( vfield, dxpattern=vfieldxpat, dupattern=vfieldupat )
+ prob.consNonlinear( ineqcons, dxpattern=ineqconsxpat )
+ prob.consBoxState( lb=lx, ub=ux )
+ prob.consBoxInput( lb=lu, ub=uu )
 
 
 
