@@ -14,7 +14,7 @@ where:
 * <code>Ml</code> is the ''linear constraint matrix'', a m-by-n real matrix;
 * <code>ll</code> and <code>ul</code> are the ''linear constraint limits'', both m-dimensional real vectors;
 * <code>c(x)</code> is the ''nonlinear constraint'', a twice differentiable function receiving n-dimensional real vectors and returning p-dimensional vectors;
-* <code>Mc</code> is the ''linear part of the nonlinear constraints'', a p-by-n real matrix; and,
+* <code>Mc</code> is the ''linear part of the nonlinear constraint'', a p-by-n real matrix; and,
 * <code>ln</code> and <code>un</code> are the ''nonlinear constraint limits'', both p-dimensional real vectors.
 
 Linear and nonlinear equality constraints are defined by setting the respective entries in lower and upper limits equal.
