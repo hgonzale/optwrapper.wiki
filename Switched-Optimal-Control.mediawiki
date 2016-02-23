@@ -1,11 +1,10 @@
 == Mathematical Formulation ==
-Switched optimal control problems are defined using the relaxed version defined in <ref>Ramanarayan Vasudevan, Humberto Gonzalez, Ruzena Bajcsy and S. Shankar Sastry. “Consistent Approximations for the Optimal Control of Constrained Switched Systems—Part 1: A Conceptual Algorithm,” SIAM Journal on Control and Optimization, 51(6):4463–4483, 2013. [http://dx.doi.org/10.1137/120901490 DOI]</ref><ref group="fnotes">we have to use ASCII art since GitHub does not 
-support any 21st-century form of math rendering</ref>:
+Switched optimal control problems are defined using a relaxed-control formulation<ref>R. Vasudevan, H. Gonzalez, R. Bajcsy and S. S. Sastry. “Consistent Approximations for the Optimal Control of Constrained Switched Systems—Part 1: A Conceptual Algorithm,” SIAM Journal on Control and Optimization, 51(6):4463–4483, 2013. [http://dx.doi.org/10.1137/120901490 DOI]</ref>, described as follows<ref>we have to use ASCII art since GitHub does not support any 21st-century form of math rendering</ref>:
         Tf  M
   min   ∫   Σ di(t) Li(x(t),u(t)) dt + φ(x(Tf))
  x,u,d  T0 i=1
                   M
- s.t. dx(t)/dt =  Σ di(t) fi(x(t),u(t)), ∀ t ∈ [T0,Tf],
+ s.t. dx(t)/dt =  Σ di(t) fi(x(t),u(t)),  ∀ t ∈ [T0,Tf],
                  i=1
       x(T0) = x0,
       lx ≤  x(t) ≤ ux,  ∀ t ∈ [T0,Tf],
