@@ -10,14 +10,15 @@ support any 21st-century form of math rendering</ref>:
       lu ≤ u(t) ≤ uu,  ∀ t ∈ [T0,Tf],
       h(x(t)) ≤ 0,  ∀ t ∈ [T0,Tf],
 where:
-* <code>T0</code> and <code>Tf</code> are the initial and final times, respectively. <code>T0</code> must be strictly smaller than <code>Tf</code>.
-* <code>L</code> is a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning a real scalar;
-* <code>φ</code> is a twice-differentiable function receiving an n-dimensional vector and returning a real scalar
-* <code>f</code> is a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning an n-dimensional vector;
-* <code>x0</code> is an n-dimensional vector;
-* <code>lx</code> and <code>ux</code> are n-dimensional real vectors;
-* <code>lu</code> and <code>uu</code> are m-dimensional real vectors; and,
-* <code>h</code> is a twice-differentiable function receiving an n-dimensional vector and returning a p-dimensional vector.
+* <code>T0</code> and <code>Tf</code> are the ''initial'' and ''final times'', respectively. <code>T0</code> must be strictly smaller than <code>Tf</code>;
+* <code>L</code> is the ''instantaneous cost'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning a real scalar;
+* <code>φ</code> is the ''final cost'', a twice-differentiable function receiving an n-dimensional vector and returning a real scalar
+* <code>f</code> is the ''vector field'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning an n-dimensional vector;
+* <code>x0</code> is the ''initial condition'', an n-dimensional vector;
+* <code>lx</code> and <code>ux</code> are the ''state box constraints'', both n-dimensional real vectors;
+* <code>lu</code> and <code>uu</code> are the ''input box constraints'', m-dimensional real vectors; and,
+* <code>h</code> is the ''nonlinear inequality constraint'', a twice-differentiable function receiving an n-dimensional vector and returning a p-dimensional vector.
+
 
 == Problem Definition ==
 === External Nonlinear Functions ===
