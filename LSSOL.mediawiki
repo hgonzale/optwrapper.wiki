@@ -17,14 +17,14 @@ After <code>solver</code> has been configured, a solution is computed by running
  solver.solve()
 which populates <code>prob.soln</code> with the following data:
 * <code>prob.soln.retval</code>: return value of the numerical solver. Possible values are:
-** <code>0</code>: Strong local minimum (likely unique).
-** <code>1</code>: Weak local minimum (likely not unique).
-** <code>2</code>: Solution appears to be unbounded.
-** <code>3</code>: No feasible point found.
-** <code>4</code>: Iteration limit reached.
-** <code>5</code>: Algorithm likely cycling, point has not changed in 50 iterations.
-** <code>6</code>: Invalid input parameter.
-** <code>100</code>: Undefined solution.
+** <code>0</code>: strong local minimum (likely unique).
+** <code>1</code>: weak local minimum (likely not unique).
+** <code>2</code>: solution appears to be unbounded.
+** <code>3</code>: no feasible point found.
+** <code>4</code>: iteration limit reached.
+** <code>5</code>: algorithm likely cycling, point has not changed in 50 iterations.
+** <code>6</code>: invalid input parameter.
+** <code>100</code>: undefined solution.
 
 * <code>prob.soln.getStatus()</code>: prints the string associated to the current return value.
 
@@ -35,12 +35,12 @@ which populates <code>prob.soln</code> with the following data:
 * <code>prob.soln.Niters</code>: number of iterations executed by the numerical solver.
 
 * <code>prob.soln.istate</code>: array of integers with shape <code>(n+m,)</code> indicating the state of each constraint. The first <code>n</code> entries correspond to box constraints, and the last <code>m</code> correspond to linear constraints. Possible values are:
-** <code>-2</code>: Constraint violates lower bound.
-** <code>-1</code>: Constraint violates upper bound.
-** <code>0</code>: Constraint is satisfied, but it is not included in the active set.
-** <code>1</code>: Constraint is included in the active set at its lower bound.
-** <code>2</code>: Constraint is included in the active set at its upper bound.
-** <code>3</code>: Constraint is included in the active set as equality.
+** <code>-2</code>: constraint violates lower bound.
+** <code>-1</code>: constraint violates upper bound.
+** <code>0</code>: constraint is satisfied, but it is not included in the active set.
+** <code>1</code>: constraint is included in the active set at its lower bound.
+** <code>2</code>: constraint is included in the active set at its upper bound.
+** <code>3</code>: constraint is included in the active set as equality.
 
 * <code>prob.soln.clamda</code>: array of floats with shape <code>(n+m,)</code> containing the Lagrange multipliers for each constraint with respect to the active set. The first <code>n</code> entries correspond to box constraints, and the last <code>m</code> correspond to linear constraints. The values follow these rules:
 ** if the j-th constraint is not active, i.e., if <code>istate[j]=0</code>, then <code>clamda[j]=0</code>.
@@ -54,7 +54,7 @@ Unset options, or options with whose value is <code>None</code>, are left at the
 Here list summarizing the available option strings and their value's datatype:
 * <code>Warm Start</code> (boolean): if set to ''True'' then the ''warm start'' feature of LSSOL is activated. This option is internally managed by the wrapper.
 
-* <code>Crash Tolerance</code> (float): value between 0 and 1 to determine the initial active set.
+* <code>Crash Tolerance</code> (float): value between 0 and 1 to determine the initial active set during a ''cold start''.
 
 * <code>Feasibility Phase Iteration Limit</code> (integer): sets maximum number of iterations for initial feasibility phase (i.e., for ''Phase&nbsp;I'').
 
@@ -67,12 +67,12 @@ Here list summarizing the available option strings and their value's datatype:
 * <code>Infinite Step Size</code> (float): sets the value above which a magnitude change in a variable is considered unbounded.
 
 * <code>Print Level</code> (integer): controls the amount of printout produced by the numerical solver. Possible values are:
-** <code>0</code>: No output.
-** <code>1</code>: Prints final solution only.
-** <code>5</code>: Prints one line per iteration, no final solution.
-** <code>≥ 10</code>: Prints one line per iteration and final solution.
-** <code>≥ 20</code>: At each iteration, prints optimization variable, Lagrange multipliers, constraint values, and constraint status.
-** <code>> 30</code>: At each iteration print print diagonal elements of internal matrices <code>T</code> and <code>R</code> (see equations&nbsp;(3) and&nbsp;(7) in the LSSOL Manual<ref name="manual" />).
+** <code>0</code>: no output.
+** <code>1</code>: prints final solution only.
+** <code>5</code>: prints one line per iteration, no final solution.
+** <code>≥ 10</code> (default): prints one line per iteration and final solution.
+** <code>≥ 20</code>: at each iteration, prints optimization variable, Lagrange multipliers, constraint values, and constraint status.
+** <code>> 30</code>: at each iteration print print diagonal elements of internal matrices <code>T</code> and <code>R</code> (see equations&nbsp;(3) and&nbsp;(7) in the LSSOL Manual<ref name="manual" />).
 
 * <code>Problem Type</code> (string): defines the optimization problem type. This option is internally managed by the wrapper.
 
