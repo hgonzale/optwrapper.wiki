@@ -43,10 +43,10 @@ which populates <code>prob.soln</code> with the following data:
 ** <code>3</code>: Constraint is included in the active set as equality.
 
 * <code>prob.soln.clamda</code>: array of floats with shape <code>(n+m,)</code> containing the Lagrange multipliers for each constraint with respect to the active set. The first <code>n</code> entries correspond to box constraints, and the last <code>m</code> correspond to linear constraints. The values follow these rules:
-** if the j-th linear constraint is not active, i.e., if <code>istate[j]=0</code>, then <code>clamda[j]=0</code>.
+** if the j-th constraint is not active, i.e., if <code>istate[j]=0</code>, then <code>clamda[j]=0</code>.
 ** if the final point is optimal, i.e., <code>retval=0</code> or <code>retval=1</code>, then <code>istate[j]=1</code> implies that <code>clamda[j]≥0</code>, and <code>istate[j]=2</code> implies that <code>clamda[j]≤0</code>.
 
-* <code>prob.soln.R</code>: is a Cholesky upper-triangular matrix internally used by LSSOL (see equation&nbsp;(7) in page&nbsp;3 of the LSSOL Manual<ref name="manual" />.
+* <code>prob.soln.R</code>: is a Cholesky upper-triangular matrix internally used by LSSOL (see equation&nbsp;(7) in page&nbsp;3 of the LSSOL Manual<ref name="manual" />).
 
 === Options ===
 Each option described in Section&nbsp;4.2, page&nbsp;14, of the LSSOL Manual<ref name="manual" /> can be set using the dictionary-like <code>solver.options</code> interface.
