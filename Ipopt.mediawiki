@@ -1,0 +1,6 @@
+== Description ==
+[https://projects.coin-or.org/Ipopt Ipopt] is an open source<ref>under the Eclipse Public License (EPL)</ref> numerical solver for constrained nonlinear programming problems, invented by ​Andreas Wächter and ​Carl Laird.
+It uses an Interior Point algorithm to solve the nonlinear program<ref name="manual">Y. Kawajir, C. Laird, S. Vigerske, A. Wächter. "Introduction to Ipopt: A tutorial for downloading, installing, and using Ipopt," Revision 2538, February 2015. [https://projects.coin-or.org/Ipopt/export/2652/stable/3.12/Ipopt/doc/documentation.pdf PDF]</ref>.
+
+----
+<references />
