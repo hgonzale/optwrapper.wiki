@@ -51,6 +51,83 @@ which populates <code>prob.soln</code> with the following data:
 * <code>prob.soln.R</code>: contains information about the Hessian of the Lagrangian of this optimization problem, internally used by NPSOL (see Section&nbsp;6.4 in page&nbsp;15 of the NPSOL Manual<ref name="manual" />).
 
 === Options ===
+Each option described in Section 8.1, page 22, of the NPSOL Manual<ref name="manual" /> can be set using the dictionary-like <code>solver.options</code> interface.
+Unset options, or options with whose value is None, are left at their default values.
+Here list summarizing the available option strings and their value's datatype:
+* <code>Central Difference Interval</code> (float): if derivates are to be numerically computed (e.g., by setting <code>Derivative Level</code> or <code>Verify Level</code>) and forward-difference derivative approximations are not sufficiently accurate, then this value is set as the central-difference derivative approximation step size.
+
+* <code>Warm Start</code> (boolean): if set to ''True'' then the ''warm start'' feature of NPSOL is activated. This option is internally managed by the solver.
+
+* <code>Crash Tolerance</code> (float): value between 0 and 1 to determine the initial active set during a ''cold start''.
+
+* <code>Derivative Level</code> (integer): indicates which derivatives are provided by the user. Possible values are:
+** <code>3</code> (default): all objective and constraint derivatives are provided by the user.
+** <code>2</code>: constraint derivatives are provided, but some objective derivatives are not specified.
+** <code>1</code>: objective derivatives are provided, but some constraint derivatives are not specified.
+** <code>0</code>: some objective and constraint derivatives are not specified.
+:: When derivatives are not provided by the user then numerical approximations are automatically computed instead. '''The use of numerical approximations is highly discouraged'''.
+
+* <code>Difference Interval</code> (float): if derivates are to be numerically computed (e.g., by setting <code>Derivative Level</code> or <code>Verify Level</code>) then this value is set as the forward-difference derivative approximation step size.
+
+* <code>Feasibility Tolerance</code> (float): sets maximum acceptable violation of a constraint before it is considered infeasible. This option sets both <code>Linear Feasibility Tolerance</code> and <code>Nonlinear Feasibility Tolerance</code> simultaneously.
+
+* <code>Function Precision</code> (float): determines the accuracy with which the problem functions <code>f</code> and <code>c</code> (using the notation in [[Nonlinear Programming]]) are computed. This value should be changed only if the external functions rely on inaccurate numerical methods.
+
+* <code>Hessian</code> (string): controls the internal representation used for the Hessian approximation of the Lagrangian. Possible values are:
+** <code>No</code> (default): faster representation, output <code>prob.soln.R</code> does not contain Cholesky factor of the Hessian.
+** <code>Yes</code>: slower representation,  output <code>prob.soln.R</code> contains Cholesky factor of the Hessian.
+
+* <code>Infinite Bound Size</code> (float): sets the value above which the magnitude of a variable is considered to be infinite.
+
+* <code>Infinite Step Size</code> (float): sets the value above which a magnitude change in a variable is considered unbounded.
+
+* <code>Iteration Limit</code> (integer): sets maximum number of major iterations (number of SQP iterations) before termination.
+
+* <code>Linear Feasibility Tolerance</code> (float): sets maximum acceptable violation of a linear constraint before it is considered infeasible.
+
+* <code>Nonlinear Feasibility Tolerance</code> (float): sets maximum acceptable violation of a nonlinear constraint before it is considered infeasible.
+
+* <code>Line Search Tolerance</code> (float): non-negative value strictly smaller than 1 which controls the accuracy of the line search sub-algorithm.
+
+* <code>Print Level</code> (integer): controls the amount of printout produced by the major iterations of NPSOL (i.e., by SQP iterations). Possible values are:
+** <code>0</code>: no output except error messages.
+** <code>1</code>: prints final solution only.
+** <code>5</code>: prints one line per iteration, no final solution.
+** <code>10</code> (default): prints one line per iteration and final solution.
+** <code>≥ 20</code>: at each major iteration, prints objective function, 2-norm of nonlinear constraint violations, value of nonlinear constraints, value of linear constraints, and value of optimization variables.
+** <code>≥ 30</code>: at each iteration print print diagonal elements of internal matrices <code>T</code> and <code>R</code> (see Section&nbsp;6.4, equations&nbsp;(6.8) and&nbsp;(6.10), in NPSOL Manual<ref name="manual" />).
+
+* <code>Minor Iteration Limit</code> (integer): sets maximum number of minor iterations (number of QP sub-problem iterations).
+
+* <code>Minor Print Level</code> (integer): controls the amount of printout produced by the minor iterations (i.e., the QP sub-problem iterations). Possible values are:
+** <code>0</code> (default): no output.
+** <code>1</code>: prints final QP solution only.
+** <code>5</code>: prints one line per minor iteration, no final QP solution.
+** <code>≥ 10</code>: prints one line per minor iteration and final QP solution.
+** <code>≥ 20</code>: at each minor iteration, prints QP search direction, QP Lagrange multipliers, QP constraint values, and QP constraint status.
+** <code>≥ 30</code>: at each minor iteration prints diagonal elements of internal matrices <code>T</code> and <code>R</code> (see Section&nbsp;6.4, equations&nbsp;(6.8) and&nbsp;(6.10), in NPSOL Manual<ref name="manual" />).
+
+* <code>Optimality Tolerance</code> (float): positive value smaller than 1 specifying the accuracy of the last major iteration. Smaller values imply more accurate results.
+
+* <code>Start Objective Check at Variable</code> (integer)
+* <code>Stop Objective Check at Variable</code> (integer)
+* <code>Start Constraint Check at Variable</code> (integer)
+* <code>Stop Constraint Check at Variable</code> (integer): if derivative verification is active (by setting <code>Verify Level</code>), these options define which variables will have their derivatives checked.
+
+* <code>Step Limit</code> (float): maximum change in optimization variable magnitude at the first step of the line search.
+
+* <code>Verify Level</code> (integer): activate finite-difference verification of the derivatives provided as external functions. Possible values are:
+** <code>0</code> (default): no verification performed.
+** <code>1</code>: verify objective derivatives.
+** <code>2</code>: verify constraint derivatives.
+** <code>3</code>: verify all derivatives.
+
+In addition, the following options' functionality is modified in our wrapper:
+* <code>Print File</code> (string): output file for printout produced by solver, as defined in options <code>Print Level</code> and <code>Minor Print Level</code>. Default is <code>None</code>, which does not create an output file.
+
+* <code>Summary File</code> (string): output file for summary produced by solver. If set to <code>stdout</code> then the summary is printed on screen. Default is <code>None</code>, which does not create an output file.
+
+
 
 ----
 <references />
