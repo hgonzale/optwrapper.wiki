@@ -101,8 +101,18 @@ returns a nonlinear program, where:
 * <code>solnDecode</code> is a function that takes the final result of <code>nlpprob</code> and returns the list <code>( st, u, d, time )</code> consisting of state, continuous input, discrete input, and time variables.
 
 === Projection to Switched Solutions ===
-Given a relaxed solution <code>( x, u, d, time )</code> of the [[Switched-Optimal-Control#Mathematical-Formulation|optimization problem described above]], we can construct a switched (or ''pure'') solution by computing their Haar Wavelet and Pulse-Width Modulation transforms<ref>R. Vasudevan, H. Gonzalez, R. Bajcsy and S. S. Sastry. “Consistent Approximations for the Optimal Control of Constrained Switched Systems—Part 2: An Implementable Algorithm,” SIAM Journal on Control and Optimization, 51(6):4484–4503, 2013. [http://dx.doi.org/10.1137/120901507 DOI]</ref>.
-
+Given a relaxed solution <code>( x, u, d, time )</code> of the [[Switched-Optimal-Control#mathematical-formulation|optimization problem described above]], we can construct a switched (or ''pure'') solution by computing their Haar Wavelet and Pulse-Width Modulation (PWM) transforms<ref>R. Vasudevan, H. Gonzalez, R. Bajcsy and S. S. Sastry. “Consistent Approximations for the Optimal Control of Constrained Switched Systems—Part 2: An Implementable Algorithm,” SIAM Journal on Control and Optimization, 51(6):4484–4503, 2013. [http://dx.doi.org/10.1137/120901507 DOI]</ref> as follows:
+ Npwm = 5
+ thaar = np.linspace( time[0], time[-1], 2**Npwm + 1 )
+ uhaar = socp.haarWaveletApprox( time, u, Npwm )
+ dhaar = socp.haarWaveletApprox( time, d, Npwm )
+ ( tpwm, upwm, dpwm ) = socp.pwmTransform( thaar, uhaar, dhaar )
+where:
+* <code>Npwm</code> is the exponent of the number of time samples in the switched solution, i.e., the switched solution has <code>2^Npwm</code> time samples;
+* <code>thaar</code> is the array with time samples of the Haar Wavelet approximations;
+* <code>uhaar</code> and <code>dhaar</code> are the Haar Wavelet approximations of the continuous and discrete inputs, <code>u</code> and <code>d</code> respectively;
+* <code>tpwm</code> is the array with time samples of the PWM approximation (note that this is not a uniform time sampling vector);
+* <code>upwm</code> and <code>dpwm</code> are the PWM approximations of the continuous and discrete Haar Wavelet approximations, <code>uhaar</code> and <code>dhaar</code> respectively.
 
 
 == Examples ==
