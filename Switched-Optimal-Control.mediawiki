@@ -101,7 +101,7 @@ returns a nonlinear program, where:
 * <code>solnDecode</code> is a function that takes the final result of <code>nlpprob</code> and returns the list <code>( st, u, d, time )</code> consisting of state, continuous input, discrete input, and time variables.
 
 === Projection to Switched Solutions ===
-Given a relaxed solution <code>( x, u, d, time )</code> of the [[Switched-Optimal-Control#Mathematical-Formulation|optimization problem described above]], we can construct a switched (or ''pure'') solution by computing their Haar Wavelet and Pulse-Width Modulation transforms<ref name="Vasudevan2013b" />.
+Given a relaxed solution <code>( x, u, d, time )</code> of the [[Switched-Optimal-Control#Mathematical-Formulation|optimization problem described above]], we can construct a switched (or ''pure'') solution by computing their Haar Wavelet and Pulse-Width Modulation transforms<ref>R. Vasudevan, H. Gonzalez, R. Bajcsy and S. S. Sastry. “Consistent Approximations for the Optimal Control of Constrained Switched Systems—Part 2: An Implementable Algorithm,” SIAM Journal on Control and Optimization, 51(6):4484–4503, 2013. [http://dx.doi.org/10.1137/120901507 DOI]</ref>.
 
 
 
@@ -111,6 +111,4 @@ The following files in the repository contain optimal control problem examples:
 * [//github.com/hgonzale/optwrapper/blob/master/examples/socp_sparse_ex1.py <code>socp_sparse_ex1.py</code>]
 
 ----
-<references>
-<ref name="Vasudevan2013b">R. Vasudevan, H. Gonzalez, R. Bajcsy and S. S. Sastry. “Consistent Approximations for the Optimal Control of Constrained Switched Systems—Part 2: An Implementable Algorithm,” SIAM Journal on Control and Optimization, 51(6):4484–4503, 2013. [http://dx.doi.org/10.1137/120901507 DOI]</ref>
 <references/>
