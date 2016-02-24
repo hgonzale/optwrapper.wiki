@@ -1,7 +1,7 @@
-Welcome to the OptWrapper wiki!
+Welcome to the OptWrapper v0.6 wiki!
 
 == Overview ==
 This library is a Python wrapper for numerical optimization libraries.
-It contains two general types of objects: ''problems'' and ''solvers''.
-A ''problem'' object collects mathematical information such as cost function and constraints.
-A ''solver'' object receives a ''problem'' as argument and computes a numerical solution, typically by wrapping a call to an external library in a different language like Fortran or C.
+It contains two general types of objects: ''problems'' and ''solvers'':
+* A ''problem'' object collects mathematical information such as cost function and constraints.
+* A ''solver'' object receives a ''problem'' as argument and computes a numerical solution, typically by wrapping a call to an external library in a different language like Fortran or C.
