@@ -1,0 +1,21 @@
+== Available Solvers ==
+We currently provide wrappers for the following numerical solvers:
+* [[LSSOL]]
+* [[NPSOL]]
+* [[SNOPT]]
+* [[Ipopt]]
+
+== Common Interface ==
+Each solver provides a common set of minimal methods:
+If we denote one of our wrappers by <code>wrapper</code>, then, given a compatible problem <code>prob</code>, a ''solver'' object is created by running:
+ solver = wrapper.Solver( prob )
+
+Options to the numerical solver are passed using a dictionary-like interface denoted <code>solver.options</code>.
+
+A solution is computed by running:
+ solver.solve()
+which creates a new attribute in <code>prob</code> called <code>soln</code>.
+This attribute contains at least the following sub-attributes:
+* <code>prob.soln.retval</code>: the numerical solver's return value;
+* <code>prob.soln.final</code>: the final point reached by the numerical solver; and,
+* <code>prob.soln.value</code>: the value of the optimization problem at the final point.
