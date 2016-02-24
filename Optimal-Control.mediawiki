@@ -12,7 +12,7 @@ support any 21st-century form of math rendering</ref>:
 where:
 * <code>x</code> is the ''state'', a function of time whose codomain is n-dimensional;
 * <code>u</code> is the ''input'', a function of time whose codomain is m-dimensional;
-* <code>T0</code> and <code>Tf</code> are the ''initial'' and ''final times'', respectively. <code>T0</code> must be strictly smaller than <code>Tf</code>;
+* <code>T0</code> and <code>Tf</code> are the ''initial'' and ''final times'', respectively;
 * <code>L</code> is the ''instantaneous cost'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning a real scalar;
 * <code>φ</code> is the ''final cost'', a twice-differentiable function receiving an n-dimensional vector and returning a real scalar
 * <code>f</code> is the ''vector field'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning an n-dimensional vector;
@@ -78,7 +78,7 @@ In particular:
 * <code>consBoxState</code> defines the box constraints for the state.
 
 * <code>consBoxInput</code> defines the box constraints for the input.
-Note that <code>icost</code> and <code>fcost</code> must be defined for all optimal control problems, returning zeros whenever they are trivial.
+Note that <code>icost</code>, <code>fcost</code>, and <code>vfield</code> must be defined for all optimal control problems, returning zeros whenever they are trivial.
 
 === Discretization using Forward Euler ===
 We provide a method that transforms an optimal control problem into a [[Nonlinear Programming|nonlinear program]] by uniformly discretizing the time and using the [//en.wikipedia.org/wiki/Euler_method Forward Euler approximation] to replace the differential equation constraint.
