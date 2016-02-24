@@ -10,7 +10,10 @@ Each solver provides a common set of minimal methods:
 If we denote one of our wrappers by <code>wrapper</code>, then, given a compatible problem <code>prob</code>, a ''solver'' object is created by running:
  solver = wrapper.Solver( prob )
 
-Options to the numerical solver are passed using a dictionary-like interface denoted <code>solver.options</code>.
+Options to the numerical solver are passed using the following dictionary-like interface:
+ solver.options[ <string> ] = <value>
+which set option <code><string></code> to <code><value></code>.
+The different options are defined by each numerical solver's manual.
 
 A solution is computed by running:
  solver.solve()
