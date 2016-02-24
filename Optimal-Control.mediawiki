@@ -78,7 +78,7 @@ In particular:
 * <code>consBoxState</code> defines the box constraints for the state.
 
 * <code>consBoxInput</code> defines the box constraints for the input.
-Note that <code>icost</code>, <code>fcost</code>, and <code>vfield</code> must be defined for all optimal control problems, returning zeros whenever they are trivial.
+Note that <code>icost</code>, <code>fcost</code>, and <code>vfield</code> '''must''' be defined, returning zeros whenever they are trivial.
 
 === Discretization using Forward Euler ===
 We provide a method that transforms an optimal control problem into a [[Nonlinear Programming|nonlinear program]] by uniformly discretizing the time and using the [//en.wikipedia.org/wiki/Euler_method Forward Euler approximation] to replace the differential equation constraint.
