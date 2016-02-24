@@ -2,10 +2,10 @@
 OptWrapper has been tested in GNU/Linux and Darwin OS X environments. It is unknown if it will work in MS Windows.
 
 OptWrapper has the following requirements:
-* SCons
-* Python (either 2.x or 3.x)
-* Cython (version 0.21 or higher)
-* NumPy
+* [http://scons.org SCons] (tested on version 2.3.1 and higher)
+* [//python.org Python] (tested on versions 2.7 and 3.5)
+* [http://cython.org Cython] (tested on version 0.21 and higher)
+* [http://numpy.org NumPy] (tested on version 1.8 and higher)
 * At least one of the supported solvers ([http://www.sbsi-sol-optimize.com/asp/sol_product_lssol.htm LSSOL], [http://www.sbsi-sol-optimize.com/asp/sol_product_npsol.htm NPSOL 6], [http://www.sbsi-sol-optimize.com/asp/sol_product_snopt.htm SNOPT 7], and [https://projects.coin-or.org/Ipopt Ipopt 3.12])
 
 == Build and Install ==
