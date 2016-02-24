@@ -1,0 +1,56 @@
+== Description ==
+[http://www.sbsi-sol-optimize.com/asp/sol_product_npsol.htm NPSOL] is a proprietary numerical solver for constrained nonlinear programming problems, invented by Philip Gill, Walter Murray, Michael Saunders and Margaret Wright.
+It uses a dense Sequential Quadratic Programming (SQP) algorithm to solve the nonlinear program<ref name="manual">P. E. Gill, W. Murray, M. A. Saunders, M. H. Wright. "User's Guide for NPSOL 5.0: A Fortran Package for Nonlinear Programming," Technical Report SOL 86-1, Systems Optimization Laboratory, Stanford University, July 1998. [http://www.sbsi-sol-optimize.com/manuals/NPSOL%20Manual.pdf PDF]</ref>.
+
+== Solver Definition ==
+Given an instance of [[Nonlinear-Programming|<code>nlp.Problem</code>]], say <code>prob</code> with <code>n</code> optimization variables, <code>m</code> linear constraints, and <code>p</code> nonlinear constraints, a new solver is created by running:
+ from optwrapper import npsol
+ solver = npsol.Solver( prob )
+
+An <code>npsol.Solver</code> instance can be configured as follows:
+* <code>solver.debug</code> (default: ''False''): set to ''True'' to enable printing extra debug information.
+* <code>solver.warmStart()</code>: if <code>prob</code> contains a valid solution, i.e., if <code>prob.soln</code> is defined, then this method will enable the ''warm start'' feature in LSSOL the next time <code>solver.solve()</code> is called.
+* <code>solver.options[ <string> ] = <value></code>: sets the option <code><string></code> to the <code><value></code>. A list of the available options and values is [[NPSOL#options|included below]].
+
+=== Solution ===
+After <code>solver</code> has been configured, a solution is computed by running:
+ solver.solve()
+which populates <code>prob.soln</code> with the following data:
+* <code>prob.soln.retval</code>: return value of the numerical solver. Possible values are:
+** <code>< 0</code>: Invalid value.
+** <code>0</code>: Optimality conditions satisfied.
+** <code>1</code>: Optimality conditions satisfied, but sequence has not converged.
+** <code>2</code>: Linear constraints could not be satisfied.
+** <code>3</code>: Nonlinear constraints could not be satisfied.
+** <code>4</code>: Iteration limit reached.
+** <code>6</code>: Optimality conditions not satisfied, no improvement can be made.
+** <code>7</code>: Derivatives appear to be incorrect.
+** <code>9</code>: Invalid input parameter.
+** <code>100</code>: Undefined solution. 
+
+* <code>prob.soln.getStatus()</code>: prints the string associated to the current return value.
+
+* <code>prob.soln.final</code>: final point obtained by the numerical solver.
+
+* <code>prob.soln.value</code>: value of the cost function at the final point.
+
+* <code>prob.soln.Niters</code>: number of iterations executed by the numerical solver.
+
+* <code>prob.soln.istate</code>: array of integers with shape <code>(n+m+p,)</code> indicating the state of each constraint. The first <code>n</code> entries correspond to box constraints, the next <code>m</code> correspond to linear constraints, and the last <code>p</code> correspond to nonlinear constraints. Possible values are:
+** <code>-2</code>: Constraint violates lower bound.
+** <code>-1</code>: Constraint violates upper bound.
+** <code>0</code>: Constraint is satisfied, no bound is active.
+** <code>1</code>: Constraint is satisfied, lower bound is active.
+** <code>2</code>: Constraint is satisfied, upper bound is active.
+** <code>3</code>: Constraint is satisfied as equality.
+
+* <code>prob.soln.clamda</code>: array of floats with shape <code>(n+m+p,)</code> containing the Lagrange multipliers for the last SQP iteration. The first <code>n</code> entries correspond to box constraints, the next <code>m</code> correspond to linear constraints, and the last <code>p</code> correspond to nonlinear constraints. The values follow these rules:
+** if the j-th constraint is not active, i.e., if <code>istate[j]=0</code>, then <code>clamda[j]=0</code>.
+** if the final point is optimal, i.e., <code>retval=0</code> or <code>retval=1</code>, then <code>istate[j]=1</code> implies that <code>clamda[j]≥0</code>, and <code>istate[j]=2</code> implies that <code>clamda[j]≤0</code>.
+
+* <code>prob.soln.R</code>: contains information about the Hessian of the Lagrangian of this optimization problem, internally used by NPSOL (see Section&nbsp;6.4 in page&nbsp;15 of the NPSOL Manual<ref name="manual" />).
+
+=== Options ===
+
+----
+<references />
