@@ -78,7 +78,10 @@ Here list summarizing the available option strings and their value's datatype:
 
 * <code>Rank Tolerance</code> (float): value strictly between 0 and 1 to control the rank estimation of the quadratic cost matrix.
 
+In addition, the following options are added by the wrapper:
+* <code>Print File</code> (string): output file for printout produced by solver, as defined in option <code>Print Level</code>. Default is <code>None</code>, which does not create an output file.
 
+* <code>Summary File</code> (string): output file for summary produced by solver. If set to <code>stdout</code> then the summary is printed on screen. Default is <code>None</code>, which does not create an output file.
 
 ----
 <references />
