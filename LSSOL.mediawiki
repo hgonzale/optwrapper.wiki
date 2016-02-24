@@ -4,22 +4,52 @@ It can also solve linear and feasibility programs with linear constraints.
 The [http://www.sbsi-sol-optimize.com/manuals/LSSOL%20Manual.pdf LSSOL Manual can be found here].
 
 == Solver Definition ==
-Given an instance of [[Linear-and-Quadratic-Programming|<code>qp.Problem</code>]], say <code>prob</code>, a new solver is created by running:
+Given an instance of [[Linear-and-Quadratic-Programming|<code>qp.Problem</code>]], say <code>prob</code> with <code>n</code> optimization variables and <code>m</code> linear constraints, a new solver is created by running:
  from optwrapper import lssol
  solver = lssol.Solver( prob )
 
 An <code>lssol.Solver</code> instance can be configured as follows:
-* <code>solver.debug</code> (default: ''False''): Set to ''True'' to enable printing extra debug information.
-* <code>solver.warmStart()</code>: If <code>prob</code> contains a valid solution, i.e., if <code>prob.soln</code> is defined, then this method will enable the ''warm start'' feature in LSSOL the next time <code>solver.solve()</code> is called.
-* <code>solver.options[ <string> ] = <value></code>: Sets the option <code><string></code> to the <code><value></code>. A list of the available options and values is [[LSSOL#options|included below]].
+* <code>solver.debug</code> (default: ''False''): set to ''True'' to enable printing extra debug information.
+* <code>solver.warmStart()</code>: if <code>prob</code> contains a valid solution, i.e., if <code>prob.soln</code> is defined, then this method will enable the ''warm start'' feature in LSSOL the next time <code>solver.solve()</code> is called.
+* <code>solver.options[ <string> ] = <value></code>: sets the option <code><string></code> to the <code><value></code>. A list of the available options and values is [[LSSOL#options|included below]].
 
 === Solution ===
 After <code>solver</code> has been configured, a solution is computed by running:
  solver.solve()
-which creates
+which populates <code>prob.soln</code> with the following data:
+* <code>prob.soln.retval</code>: return value of the numerical solver. Possible values are:
+** <code>0</code>: Strong local minimum (likely unique).
+** <code>1</code>: Weak local minimum (likely not unique).
+** <code>2</code>: Solution appears to be unbounded.
+** <code>3</code>: No feasible point found.
+** <code>4</code>: Iteration limit reached.
+** <code>5</code>: Algorithm likely cycling, point has not changed in 50 iterations.
+** <code>6</code>: Invalid input parameter.
+** <code>100</code>: Undefined solution.
 
+* <code>prob.soln.getStatus()</code>: prints the string associated to the current return value.
+
+* <code>prob.soln.final</code>: final point obtained by the numerical solver.
+
+* <code>prob.soln.value</code>: value of the cost function at the final point.
+
+* <code>prob.soln.Niters</code>: number of iterations executed by the numerical solver.
+
+* <code>prob.soln.istate</code>: array of integers with shape <code>(n+m,)</code> indicating the state of each constraint. The first <code>n</code> entries correspond to box constraints, and the last <code>m</code> correspond to linear constraints. Possible values are:
+** <code>-2</code>: Constraint violates lower bound.
+** <code>-1</code>: Constraint violates upper bound.
+** <code>0</code>: Constraint is satisfied, but it is not included in the active set.
+** <code>1</code>: Constraint is included in the active set at its lower bound.
+** <code>2</code>: Constraint is included in the active set at its upper bound.
+** <code>3</code>: Constraint is included in the active set as equality.
+
+* <code>prob.soln.clamda</code>: array of floats with shape <code>(n+m,)</code> containing the Lagrange multipliers for each constraint with respect to the active set. The first <code>n</code> entries correspond to box constraints, and the last <code>m</code> correspond to linear constraints. The values follow these rules:
+** if the j-th linear constraint is not active, i.e., if <code>istate[j]=0</code>, then <code>clamda[j]=0</code>.
+** if the final point is optimal, i.e., <code>retval=0</code> or <code>retval=1</code>, then <code>istate[j]=1</code> implies that <code>clamda[j] ≥ 0</code>, and <code>istate[j]=2</code> implies that <code>clamda[j] ≤ 0</code>.
+
+* <code>prob.soln.R</code>: is a Cholesky upper-triangular matrix internally used by LSSOL (see equation (7) in page 3 of the [http://www.sbsi-sol-optimize.com/manuals/LSSOL%20Manual.pdf LSSOL Manual]).
 
 === Options ===
-Section 4.2, in page 14, of the [http://www.sbsi-sol-optimize.com/manuals/LSSOL%20Manual.pdf LSSOL Manual].
+See section 4.2, in page 14, of the [http://www.sbsi-sol-optimize.com/manuals/LSSOL%20Manual.pdf LSSOL Manual].
 
 
