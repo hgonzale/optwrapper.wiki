@@ -6,12 +6,13 @@ Linear and Quadratic programming problems are defined using the following formul
       lc ≤ C x ≤ uc
 where:
 * <tt>a'</tt> denotes the transpose of <tt>a</tt>;
-* <tt>Q</tt> is an n-by-n symmetric matrix;
-* <tt>f</tt>, <tt>lx</tt>, and <tt>ux</tt> are n-dimensional vectors;
-* <tt>C</tt> is an m-by-n matrix; and,
-* <tt>lc</tt>, and <tt>uc</tt> are m-dimensional vectors.
+* <tt>Q</tt> is the ''quadratic cost matrix'', an n-by-n symmetric matrix;
+* <tt>f</tt> is the ''linear cost vector'', an n-dimensional real vector;
+* <tt>lx</tt> and <tt>ux</tt> are the ''box constraint limits'', both n-dimensional vectors;
+* <tt>C</tt> is the ''linear constraint matrix'', an m-by-n matrix; and,
+* <tt>lc</tt> and <tt>uc</tt> are the ''linear constraint limits'', both m-dimensional vectors.
 
-If <code>Q</code> is defined  then the problem is a ''quadratic'' program.
+If <code>Q</code> is defined then the problem is a ''quadratic'' program.
 If <code>Q</code> is not defined then the problem is a ''linear'' program.
 Also, if neither <code>Q</code> nor <code>f</code> are defined then the problem is a ''feasibility'' program (i.e., returns a feasible point).
 
