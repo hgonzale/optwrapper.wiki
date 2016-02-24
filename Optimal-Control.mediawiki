@@ -10,6 +10,8 @@ support any 21st-century form of math rendering</ref>:
       lu ≤ u(t) ≤ uu,  ∀ t ∈ [T0,Tf],
       h(x(t)) ≤ 0,  ∀ t ∈ [T0,Tf],
 where:
+* <code>x</code> is the ''state'', a function of time whose codomain is n-dimensional;
+* <code>u</code> is the ''input'', a function of time whose codomain is m-dimensional;
 * <code>T0</code> and <code>Tf</code> are the ''initial'' and ''final times'', respectively. <code>T0</code> must be strictly smaller than <code>Tf</code>;
 * <code>L</code> is the ''instantaneous cost'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning a real scalar;
 * <code>φ</code> is the ''final cost'', a twice-differentiable function receiving an n-dimensional vector and returning a real scalar
@@ -22,7 +24,7 @@ where:
 
 == Problem Definition ==
 === External Nonlinear Functions ===
-To define a nonlinear programming problem the user must implement the functions <code>L(x,u)</code>, <code>φ(x)</code>, <code>f(x,u)</code>, and <code>h(x)</code>, as well as their derivatives using the following interfaces:
+To define an optimal control problem the user must implement the functions <code>L(x,u)</code>, <code>φ(x)</code>, <code>f(x,u)</code>, and <code>h(x)</code>, as well as their derivatives using the following interfaces:
 * <code>icost( x, u, grad=True )</code>: this function computes <code>L(x,u)</code> and returns the list <code>( L, dLdx, dLdu )</code>, where:
 ** <code>L</code> is a shape <code>(1,)</code> array containing the evaluation of <code>L(x,u)</code>;
 ** <code>dLdx</code> is a shape <code>(n,)</code> array containing the evaluation of the derivative of <code>L(x,u)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>;
