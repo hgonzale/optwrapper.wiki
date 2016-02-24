@@ -71,7 +71,7 @@ Here list summarizing the available option strings and their value's datatype:
 
 * <code>Feasibility Tolerance</code> (float): sets maximum acceptable violation of a constraint before it is considered infeasible. This option sets both <code>Linear Feasibility Tolerance</code> and <code>Nonlinear Feasibility Tolerance</code> simultaneously.
 
-* <code>Function Precision</code> (float): determines the accuracy with which the problem functions <code>f</code> and <code>c</code> (using the notation in [[Nonlinear Programming]]) are computed. This value should be changed only if the external functions rely on inaccurate numerical methods.
+* <code>Function Precision</code> (float): determines the accuracy with which the external functions calculating the objective and constraints are computed. This value should be changed only if the external functions rely on inaccurate numerical methods.
 
 * <code>Hessian</code> (string): controls the internal representation used for the Hessian approximation of the Lagrangian. Possible values are:
 ** <code>No</code> (default): faster representation, output <code>prob.soln.R</code> does not contain Cholesky factor of the Hessian.
