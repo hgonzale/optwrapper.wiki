@@ -83,7 +83,7 @@ which returns a boolean, where:
 * <code>debug</code> is a boolean used to print information regarding the indices and maximum value of the gradient error when the check fails. The default value is <code>False</code>.
 
 == Sparse Problem Definition ==
-Some solvers, such as SNOPT and Ipopt, internally use sparse matrix representations of the derivative matrices.
+Some solvers, such as [[SNOPT]] and [[Ipopt]], use sparse matrix representations of the derivative matrices.
 But these representations are only efficient if the sparsity of the derivatives is explicitly defined.
 
 For this reason we provide a second type of nonlinear programming problem, which is defined as follows:
