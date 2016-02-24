@@ -1,0 +1,25 @@
+== Description ==
+[http://www.sbsi-sol-optimize.com/asp/sol_product_lssol.htm LSSOL] is a proprietary numerical solver for least squares and convex quadratic programming problems, invented by Philip Gill, Walter Murray, Michael Saunders and Margaret Wright.
+It can also solve linear and feasibility programs with linear constraints.
+The [http://www.sbsi-sol-optimize.com/manuals/LSSOL%20Manual.pdf LSSOL Manual can be found here].
+
+== Solver Definition ==
+Given an instance of [[Linear-and-Quadratic-Programming|<code>qp.Problem</code>]], say <code>prob</code>, a new solver is created by running:
+ from optwrapper import lssol
+ solver = lssol.Solver( prob )
+
+An <code>lssol.Solver</code> instance can be configured as follows:
+* <code>solver.debug</code> (default: ''False''): Set to ''True'' to enable printing extra debug information.
+* <code>solver.warmStart()</code>: If <code>prob</code> contains a valid solution, i.e., if <code>prob.soln</code> is defined, then this method will enable the ''warm start'' feature in LSSOL the next time <code>solver.solve()</code> is called.
+* <code>solver.options[ <string> ] = <value></code>: Sets the option <code><string></code> to the <code><value></code>. A list of the available options and values is [[LSSOL#options|included below]].
+
+=== Solution ===
+After <code>solver</code> has been configured, a solution is computed by running:
+ solver.solve()
+which creates
+
+
+=== Options ===
+Section 4.2, in page 14, of the [http://www.sbsi-sol-optimize.com/manuals/LSSOL%20Manual.pdf LSSOL Manual].
+
+
