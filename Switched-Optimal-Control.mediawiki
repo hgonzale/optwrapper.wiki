@@ -16,7 +16,10 @@ Switched optimal control problems are defined using a relaxed-control formulatio
       i=1
 where:
 * <code>M</code> is the ''number of discrete modes'', a positive integer;
-* <code>T0</code> and <code>Tf</code> are the ''initial'' and ''final times'', respectively. <code>T0</code> must be strictly smaller than <code>Tf</code>;
+* <code>x</code> is the ''state'', a function of time whose codomain is n-dimensional;
+* <code>u</code> is the ''continuous input'', a function of time whose codomain is m-dimensional;
+* <code>d</code> is the ''discrete input'', a function of time whose codomain is M-dimensional;
+* <code>T0</code> and <code>Tf</code> are the ''initial'' and ''final times'', respectively;
 * For each <code>i ∈ {1,...,M}</code>, <code>Li</code> is the ''instantaneous cost of mode <code>i</code>'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning a real scalar;
 * <code>φ</code> is the ''final cost'', a twice-differentiable function receiving an n-dimensional vector and returning a real scalar
 * For each <code>i ∈ {1,...,M}</code>, <code>fi</code> is the ''vector field of mode <code>i</code>'', a twice-differentiable function receiving an n-dimensional and an m-dimensional vectors, and returning an n-dimensional vector;
@@ -47,19 +50,67 @@ To define a switched optimal control problem the user must implement the functio
 ** <code>dhdx</code> is a shape <code>(p,n)</code> array containing the evaluation of the derivative of <code>h(x)</code> w.r.t. <code>x</code> whenever <code>grad=True</code>, and <code>None</code> whenever <code>grad=False</code>.
 
 === Object Definition ===
-Using the notation from the previous section and the functions above, an optimal control problem is defined as follows:
- from optwrapper import ocp
- prob = ocp.Problem( Nstates=n, Ninputs=m, Ncons=p )
+Using the notation from the previous section and the functions above, a switched optimal control problem is defined as follows:
+ from optwrapper import socp
+ prob = socp.Problem( Nstates=n, Ninputs=m, Nmodes=M, Ncons=p )
  prob.initCond( x0 )
  prob.timeHorizon( T0, Tf )
- prob.costInstant( icost, dxpattern=icostxpat, dupattern=icostupat )
+ prob.costInstant( ( icost_1, icost_2, ... , icost_M ),
+                     dxpattern=( icostxpat_1, icostxpat_2, ... , icostxpat_M ),
+                     dupattern=( icostupat_1, icostupat_2, ... , icostupat_M ) )
  prob.costFinal( fcost, dxpattern=fcostxpat )
- prob.vectorField( vfield, dxpattern=vfieldxpat, dupattern=vfieldupat )
+ prob.vectorField( ( vfield_1, vfield_2, ... , vfield_M ),
+                   dxpattern=( vfieldxpat_1, vfieldxpat_2, ... ,vfieldxpat_M ),
+                   dupattern=( vfieldupat_1, vfieldupat_2, ... ,vfieldupat_M ) )
  prob.consNonlinear( ineqcons, dxpattern=ineqconsxpat )
  prob.consBoxState( lb=lx, ub=ux )
  prob.consBoxInput( lb=lu, ub=uu )
 
+In particular:
+* <code>socp.Problem</code> creates a new problem. <code>Nstates</code> and <code>Nmodes</code> must be defined as a positive integers. <code>Ninputs</code> and <code>Ncons</code> must be defined as non-negative integers.
 
+* <code>initCond</code> defines the initial point for the differential equation constraint.
+
+* <code>timeHorizon</code> defines the initial and final horizon times.
+
+* <code>costInstant</code> defines the instantaneous cost functions for each discrete mode as a list with length M <code>( icost_1, icost_2, ... , icost_M )</code>.
+** Optional arguments: <code>dxpattern</code> is a list of boolean arrays, each with shape <code>(n,)</code>, where a <code>False</code> entry in the i-th array corresponds to a zero element in the derivative matrix <code>dLidx</code>. <code>dupattern</code> is a list of boolean arrays, each with shape <code>(m,)</code>, where a <code>False</code> entry in the i-th array corresponds to a zero element in the derivative matrix <code>dLidx</code>.
+
+* <code>costFinal</code> defines the final cost function <code>fcost</code>.
+** Optional argument: <code>dxpattern</code> is a boolean array with shape <code>(n,)</code> where each <code>False</code> entry corresponds to a zero element in the derivative matrix <code>dphidx</code>.
+
+* <code>vectorField</code> defines the vector field functions for each discrete mode as a list with length M <code>( vfield_1, vfield_2, ... , vfield_M )</code>.
+** Optional arguments: <code>dxpattern</code> is a list of boolean arrays, each with shape <code>(n,n)</code>, where a <code>False</code> entry in the i-th array corresponds to a zero element in the derivative matrix <code>dfidx</code>. <code>dupattern</code> is a list of boolean arrays, each with shape <code>(m,n)</code>, where a <code>False</code> entry in the i-th array corresponds to a zero element in the derivative matrix <code>dfidx</code>.
+
+* <code>consNonlinear</code> defines the inequality constraint function <code>ineqcons</code>. This function should not be called if <code>Ncons</code> is zero.
+** Optional argument: <code>dxpattern</code> is a boolean array with shape <code>(p,n)</code> where each <code>False</code> entry corresponds to a zero element in the derivative matrix <code>dhdx</code>.
+
+* <code>consBoxState</code> defines the box constraints for the state.
+
+* <code>consBoxInput</code> defines the box constraints for the input.
+Note that for each <code>i ∈ {1,...,m}<code>, <code>icost_i</code>, <code>vfield_i</code>, and <code>fcost</code> '''must''' be defined, returning zeros whenever they are trivial.
+
+=== Discretization using Forward Euler ===
+We provide a method that transforms an optimal control problem into a [[Nonlinear Programming|nonlinear program]] by uniformly discretizing the time and using the [//en.wikipedia.org/wiki/Euler_method Forward Euler approximation] to replace the differential equation constraint.
+
+Given a <code>socp.Problem</code> object <code>prob</code>, the following function:
+ ( nlpprob, solnDecode ) = prob.discForwardEuler( Nsamples=N )
+returns a nonlinear program, where:
+* <code>Nsamples</code> is the number of samples used to discretize time.
+* <code>nlpprob</code> is an instance of <code>nlp.SparseProblem</code>.
+* <code>solnDecode</code> is a function that takes the final result of <code>nlpprob</code> and returns the list <code>( st, u, d, time )</code> consisting of state, continuous input, discrete input, and time variables.
+
+=== Projection to Switched Solutions ===
+Given a relaxed solution <code>( x, u, d, time )</code> of the [[Switched-Optimal-Control#Mathematical-Formulation|optimization problem described above]], we can construct a switched (or ''pure'') solution by computing their Haar Wavelet and Pulse-Width Modulation transforms<ref name="Vasudevan2013b" />.
+
+
+
+== Examples ==
+The following files in the repository contain optimal control problem examples:
+* [//github.com/hgonzale/optwrapper/blob/master/examples/socp_ex1.py <code>socp_ex1.py</code>]
+* [//github.com/hgonzale/optwrapper/blob/master/examples/socp_sparse_ex1.py <code>socp_sparse_ex1.py</code>]
 
 ----
+<references>
+<ref name="Vasudevan2013b">R. Vasudevan, H. Gonzalez, R. Bajcsy and S. S. Sastry. “Consistent Approximations for the Optimal Control of Constrained Switched Systems—Part 2: An Implementable Algorithm,” SIAM Journal on Control and Optimization, 51(6):4484–4503, 2013. [http://dx.doi.org/10.1137/120901507 DOI]</ref>
 <references/>
