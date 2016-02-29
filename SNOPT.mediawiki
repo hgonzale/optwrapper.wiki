@@ -1,0 +1,5 @@
+== Description ==
+[http://www.sbsi-sol-optimize.com/asp/sol_product_snopt.htm SNOPT] is a proprietary numerical solver for constrained nonlinear programming problems, invented by Philip Gill, Walter Murray and Michael Saunders. It uses a sparse Sequential Quadratic Programming (SQP) algorithm to solve the nonlinear program<ref name="manual">P. E. Gill, E. Wong, W. Murray, M. A. Saunders. "User’s Guide for SNOPT Version 7.4: Software for Large-Scale Nonlinear Programming," January 2015. [http://www.sbsi-sol-optimize.com/manuals/SNOPT%20Manual.pdf PDF]</ref>.
+
+----
+<references />
