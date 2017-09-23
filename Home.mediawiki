@@ -1,4 +1,4 @@
-Welcome to the OptWrapper v0.6.1 wiki!
+Welcome to the OptWrapper wiki!
 
 == Overview ==
 This library is a Python wrapper for numerical optimization libraries.
