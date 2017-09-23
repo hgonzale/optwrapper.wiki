@@ -4,6 +4,7 @@ We currently provide wrappers for the following numerical solvers:
 * [[NPSOL]]
 * [[SNOPT]]
 * [[Ipopt]]
+* [[qpOASES]]
 
 == Common Interface ==
 Each solver provides a common set of minimal methods:
@@ -13,7 +14,7 @@ If we denote one of our wrappers by <code>wrapper</code>, then, given a compatib
 Options to the numerical solver are passed using the following dictionary-like interface:
  solver.options[ <string> ] = <value>
 which set option <code><string></code> to <code><value></code>.
-The different options are defined by each numerical solver's manual, and our implementation is case insensitive.
+The different options are defined by each numerical solver's manual.
 
 A solution is computed by running:
  solver.solve()
