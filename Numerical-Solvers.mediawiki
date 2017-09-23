@@ -16,6 +16,10 @@ Options to the numerical solver are passed using the following dictionary-like i
 which set option <code><string></code> to <code><value></code>.
 The different options are defined by each numerical solver's manual.
 
+An initialization point for the solver is set to <code>init</code> by calling:
+ solver.initPoint( init )
+If omitted then the initial condition is set to the default value used by the solver, typically a vector of zeros.
+
 A solution is computed by running:
  solver.solve()
 which creates a new attribute in <code>prob</code> called <code>soln</code>.
