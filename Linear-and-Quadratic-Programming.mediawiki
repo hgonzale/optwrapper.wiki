@@ -12,8 +12,7 @@ where:
 * <tt>C</tt> is the ''linear constraint matrix'', an m-by-n matrix; and,
 * <tt>lc</tt> and <tt>uc</tt> are the ''linear constraint limits'', both m-dimensional vectors.
 
-If <code>Q</code> is defined then the problem is a ''quadratic'' program.
-If <code>Q</code> is not defined then the problem is a ''linear'' program.
+If <code>Q</code> is zero then the problem is a ''linear'' program, otherwise it is a ''quadratic'' program.
 Also, if neither <code>Q</code> nor <code>f</code> are defined then the problem is a ''feasibility'' program (i.e., returns a feasible point).
 
 Linear equality constraints are defined by setting the entries in <code>lc</code> and <code>uc</code> equal.
@@ -26,11 +25,16 @@ Using the same notation as above, a quadratic program is defined as follows:
  prob.objFctn( quad=Q, lin=f )
  prob.consBox( lb=lx, ub=ux )
  prob.consLinear( C, lb=lc, ub=uc )
-A linear program is defined using the same code, except that the call to <code>objFctn</code> becomes:
+A linear program is defined using the following, similar, code:
+ from optwrapper import lp
+ prob = lp.Problem( N=n, Nconslin=m )
+ prob.initPoint( np.zeros( (n,) ) )
  prob.objFctn( lin=f )
+ prob.consBox( lb=lx, ub=ux )
+ prob.consLinear( C, lb=lc, ub=uc )
 
 In particular:
-* <code>qp.Problem</code> creates a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> is optional, its default value is 0.
+* <code>qp.Problem</code> and <code>lp.Problem</code> create a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> is optional, its default value is 0.
 * <code>initPoint</code> defines the initial condition that the numerical solver will use. If omitted then the initial condition is a vector of zeros.
 * <code>objFctn</code> defines the quadratic term <code>quad</code> and linear term <code>lin</code> of the cost function. Both arguments are optional, and determine whether the problem is a quadratic, linear, or feasibility program, as described above.
 * <code>consBox</code> defines lower and upper box constraints, <code>lb</code> and <code>ub</code> respectively, for the optimization variable.
@@ -41,6 +45,7 @@ In particular:
 The following files in the repository contain linear and quadratic programming examples:
 * [//github.com/hgonzale/optwrapper/blob/master/examples/lp_ex1.py <code>lp_ex1.py</code>]
 * [//github.com/hgonzale/optwrapper/blob/master/examples/qp_ex1.py <code>qp_ex1.py</code>]
+* [//github.com/hgonzale/optwrapper/blob/master/examples/qp_ex2.py <code>qp_ex2.py</code>]
 
 ----
 <references/>
