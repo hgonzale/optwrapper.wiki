@@ -45,7 +45,6 @@ The current version of OptWrapper does not support the explicit definition of se
 Using the notation from the previous section and the four functions above, a nonlinear program is defined as follows:
  from optwrapper import nlp
  prob = nlp.Problem( N=n, Nconslin=m, Ncons=p )
- prob.initPoint( np.zeros( (n,) ) )
  prob.objFctn( objf, A=M )
  prob.objGrad( objg )
  prob.consBox( lb=lx, ub=ux )
@@ -55,7 +54,6 @@ Using the notation from the previous section and the four functions above, a non
 
 In particular:
 * <code>nlp.Problem</code> creates a new problem. <code>N</code> '''must''' be defined as a positive integer. <code>Nconslin</code> and <code>Ncons</code> are optional, their default value is 0.
-* <code>initPoint</code> defines the initial condition that the numerical solver will use. If omitted then the initial condition is a vector of zeros.
 * <code>objFctn</code> defines the objective function <code>objf</code>. <code>A</code> is optional.
 * <code>objGrad</code> defines the objective gradient <code>objg</code>.
 * <code>consBox</code> defines lower and upper box constraints, <code>lb</code> and <code>ub</code> respectively, for the optimization variable.
@@ -84,12 +82,11 @@ which returns a boolean, where:
 
 == Sparse Problem Definition ==
 Some solvers, such as [[SNOPT]] and [[Ipopt]], use sparse matrix representations of the derivative matrices.
-But these representations are only efficient if the sparsity of the derivatives is explicitly defined.
+These representations are only efficient if the sparsity of the derivatives is explicitly defined.
 
 For this reason we provide a second type of nonlinear programming problem, which is defined as follows:
  from optwrapper import nlp
  prob = nlp.SparseProblem( N=n, Nconslin=m, Ncons=p )
- prob.initPoint( np.zeros( (n,) ) )
  prob.objFctn( objf, A=M )
  prob.objGrad( objg, pattern=objgsparsity )
  prob.consBox( lb=lx, ub=ux )
