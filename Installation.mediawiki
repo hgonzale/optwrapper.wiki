@@ -4,9 +4,7 @@ OptWrapper has been tested in GNU/Linux and Darwin OS X environments. It is unkn
 OptWrapper has the following requirements:
 * [http://scons.org SCons] (tested on version 2.3.1 and higher)
 * [//python.org Python 3] (tested on version 3.5)
-* [http://cython.org Cython] (tested on version 0.21 and higher)
 * [http://numpy.org NumPy] (tested on version 1.8 and higher)
-* At least one of the supported solvers
 
 == Build and Install ==
 OptWrapper internally uses Python's [https://docs.python.org/3/library/distutils.html distutils library] for building and installation. To build OptWrapper run:
