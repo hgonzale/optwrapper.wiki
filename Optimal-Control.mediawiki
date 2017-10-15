@@ -84,11 +84,12 @@ Note that <code>icost</code>, <code>fcost</code>, and <code>vfield</code> '''mus
 We provide a method that transforms an optimal control problem into a [[Nonlinear Programming|nonlinear program]] by uniformly discretizing the time and using the [//en.wikipedia.org/wiki/Euler_method Forward Euler approximation] to replace the differential equation constraint.
 
 Given an <code>ocp.Problem</code> object <code>prob</code>, the following function:
- ( nlpprob, solnDecode ) = prob.discForwardEuler( Nsamples=N )
+ ( nlpprob, initencode, solndecode ) = prob.discForwardEuler( Nsamples=N )
 returns a nonlinear program, where:
 * <code>Nsamples</code> is the number of samples used to discretize time.
 * <code>nlpprob</code> is an instance of <code>nlp.SparseProblem</code>.
-* <code>solnDecode</code> is a function that takes the final result of <code>nlpprob</code> and returns the list <code>( st, u, time )</code> consisting of state, input, and time variables.
+* <code>initencode</code> is a function that takes the arguments <code>( st, u )</code> and returns a vector compatible with solver.initPoint().
+* <code>solndecode</code> is a function that takes the final result of <code>nlpprob</code> and returns the list <code>( st, u, time )</code> consisting of state, input, and time variables.
 
 
 == Examples ==
