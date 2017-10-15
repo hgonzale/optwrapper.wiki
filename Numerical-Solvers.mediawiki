@@ -5,6 +5,9 @@ We currently provide wrappers for the following numerical solvers:
 * [[SNOPT]]
 * [[Ipopt]]
 * [[qpOASES]]
+* [[scipy linprog]]
+* [[scipy minimize]]
+* [[GLPK]]
 
 == Common Interface ==
 Each solver provides a common set of minimal methods:
