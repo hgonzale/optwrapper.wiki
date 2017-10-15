@@ -3,10 +3,10 @@ OptWrapper has been tested in GNU/Linux and Darwin OS X environments. It is unkn
 
 OptWrapper has the following requirements:
 * [http://scons.org SCons] (tested on version 2.3.1 and higher)
-* [//python.org Python] (tested on versions 2.7 and 3.5)
+* [//python.org Python 3] (tested on version 3.5)
 * [http://cython.org Cython] (tested on version 0.21 and higher)
 * [http://numpy.org NumPy] (tested on version 1.8 and higher)
-* At least one of the supported solvers ([http://www.sbsi-sol-optimize.com/asp/sol_product_lssol.htm LSSOL], [http://www.sbsi-sol-optimize.com/asp/sol_product_npsol.htm NPSOL 6], [http://www.sbsi-sol-optimize.com/asp/sol_product_snopt.htm SNOPT 7], and [https://projects.coin-or.org/Ipopt Ipopt 3.12])
+* At least one of the supported solvers
 
 == Build and Install ==
 OptWrapper internally uses Python's [https://docs.python.org/3/library/distutils.html distutils library] for building and installation. To build OptWrapper run:
@@ -15,6 +15,8 @@ OptWrapper can either be installed ''globally'' (e.g., in <code>/usr/local</code
  % sudo scons install
 or ''locally'' (i.e., in the user's home folder) by running:
  % scons --local install
+
+If you use native Fortran wrappers (such as [[LSSOL]], [[NPSOL]], or [[SNOPT]]), make sure that each optimization library was configured such that its integer size matches the integer size in <code>f2c.h</code> (this warning is particularly important in GNU/Debian). There is '''no''' (reasonable) way for OptWrapper to check the consistency between library configuration and f2c. OptWrapper assumes that Fortran integers are 32 bit by default. If Fortran integers are 64 bit, then you must use the argument <code>--fortran-64bit</code> to build and install.
 
 The list of installed files is stored in the file <code>install_manifest.txt</code>. To uninstall run:
  % scons -c install
