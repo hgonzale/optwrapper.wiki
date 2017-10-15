@@ -11,3 +11,6 @@
 ** [[SNOPT]]
 ** [[Ipopt]]
 ** [[qpOASES]]
+** [[scipy linprog]]
+** [[scipy minimize]]
+** [[GLPK]]
